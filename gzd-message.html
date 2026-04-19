@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>消息中心 - EcoPub</title>
+    <style>
+        :root {
+            --primary-green: #2a8c2a;
+            --bg-color: #f4f7f4;
+            --border-color: #eeeeee;
+            --text-main: #333;
+            --text-gray: #999;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; background: var(--bg-color); height: 100vh; display: flex; align-items: center; justify-content: center; }
+
+        .message-container {
+            width: 1200px;
+            height: 90vh;
+            background: #fff;
+            display: flex;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+
+        /* 左侧列表 */
+        .msg-sidebar { width: 280px; border-right: 1px solid var(--border-color); display: flex; flex-direction: column; }
+        .sidebar-header { padding: 20px; font-weight: bold; font-size: 16px; border-bottom: 1px solid var(--border-color); }
+        .msg-list { flex: 1; overflow-y: auto; }
+        .chat-item { display: flex; padding: 14px 16px; cursor: pointer; align-items: center; border-bottom: 1px solid #f5f5f5; transition: 0.2s; }
+        .chat-item:hover { background: #f8faf8; }
+        .chat-item.active { background: #f0f7f0; }
+        .avatar { width: 44px; height: 44px; border-radius: 50%; margin-right: 12px; background: #eee; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+        .msg-info { flex: 1; min-width: 0; }
+        .msg-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+        .msg-name { font-weight: 600; font-size: 14px; }
+        .msg-time { font-size: 11px; color: #bbb; }
+        .last-msg { font-size: 12px; color: #999; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .unread-badge { background: #e74c3c; color: white; font-size: 10px; padding: 2px 6px; border-radius: 50%; min-width: 18px; text-align: center; }
+
+        /* 中间聊天框 */
+        .msg-main { flex: 1; display: flex; flex-direction: column; background: #fff; border-right: 1px solid var(--border-color); }
+        .msg-header { height: 60px; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border-color); font-weight: bold; }
+        .chat-status { font-size: 12px; color: var(--primary-green); font-weight: normal; }
+        .chat-window { flex: 1; overflow-y: auto; padding: 20px; background: #fcfcfc; }
+        
+        /* 气泡样式 */
+        .bubble-wrapper { display: flex; margin-bottom: 16px; }
+        .bubble-wrapper.me { flex-direction: row-reverse; }
+        .bubble { max-width: 70%; padding: 10px 14px; font-size: 14px; border-radius: 18px; line-height: 1.5; }
+        .bubble.other { background: #f0f0f0; color: #333; margin-left: 10px; }
+        .bubble.me { background: var(--primary-green); color: #fff; margin-right: 10px; }
+        .bubble.transparent { background: transparent !important; padding: 0 !important; }
+
+        /* 聊天图片 */
+        .chat-img { max-width: 200px; max-height: 200px; border-radius: 12px; cursor: pointer; margin: 4px 0; }
+        .chat-img:hover { opacity: 0.9; }
+
+        /* 文件卡片 */
+        .file-card { display: flex; align-items: center; background: #f5f5f5; padding: 10px 12px; border-radius: 12px; cursor: pointer; gap: 10px; }
+        .file-card:hover { background: #e8e8e8; }
+
+        /* 系统通知卡片 */
+        .notice-card { background: #fff; border: 1px solid #eee; border-radius: 12px; padding: 16px; margin-bottom: 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.02); }
+        .notice-title { font-weight: bold; color: #333; margin-bottom: 8px; display: flex; justify-content: space-between; }
+        .notice-time { font-size: 12px; color: #bbb; font-weight: normal; }
+        .notice-content { font-size: 14px; color: #666; line-height: 1.6; }
+        .notice-link { display: inline-block; margin-top: 10px; color: var(--primary-green); text-decoration: none; font-size: 13px; cursor: pointer; }
+
+        /* 工具栏与输入区 */
+        .chat-toolbar { height: 44px; padding: 0 16px; display: flex; align-items: center; gap: 16px; border-top: 1px solid var(--border-color); background: #fff; position: relative; }
+        .tool-icon { cursor: pointer; font-size: 20px; color: #666; transition: 0.2s; }
+        .tool-icon:hover { color: var(--primary-green); }
+        .input-area { padding: 12px 16px; background: #fff; border-top: 1px solid var(--border-color); }
+        .input-area textarea { width: 100%; border: none; outline: none; resize: none; font-family: inherit; font-size: 14px; min-height: 60px; }
+        .input-footer { display: flex; justify-content: flex-end; padding-top: 8px; }
+        .btn-send { padding: 8px 24px; background: var(--primary-green); color: #fff; border: none; border-radius: 30px; cursor: pointer; font-size: 13px; }
+
+        /* 表情面板 */
+        .emoji-panel { position: absolute; bottom: 50px; left: 16px; width: 280px; background: #fff; border: 1px solid #ddd; border-radius: 12px; padding: 12px; z-index: 100; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .emoji-list { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; }
+        .emoji-list span { font-size: 22px; cursor: pointer; text-align: center; padding: 4px; transition: 0.1s; border-radius: 8px; }
+        .emoji-list span:hover { background: #f0f0f0; transform: scale(1.1); }
+
+        /* 右侧面板 */
+        .msg-detail-panel { width: 260px; background: #fff; display: flex; flex-direction: column; padding: 20px; overflow-y: auto; }
+        .detail-section { margin-bottom: 24px; }
+        .section-title { font-size: 13px; color: #999; margin-bottom: 12px; font-weight: 600; }
+        .shop-card { text-align: center; }
+        .shop-logo { width: 70px; height: 70px; background: #e8f5e9; margin: 0 auto 12px; display: flex; align-items: center; justify-content: center; font-size: 36px; border-radius: 50%; }
+        .shop-name { font-weight: bold; margin-bottom: 8px; }
+        .goods-card { background: #fafafa; border-radius: 12px; padding: 12px; text-align: center; }
+        .goods-img { font-size: 48px; margin-bottom: 8px; }
+        .goods-title { font-size: 13px; margin-bottom: 6px; }
+        .goods-price { color: #e74c3c; font-weight: bold; font-size: 16px; margin-bottom: 8px; }
+        .btn-outline { width: 100%; padding: 8px; background: transparent; border: 1px solid #ddd; border-radius: 30px; cursor: pointer; font-size: 12px; transition: 0.2s; }
+        .btn-outline:hover { background: var(--primary-green); border-color: var(--primary-green); color: white; }
+
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+<div class="message-container">
+    <!-- 左侧列表 -->
+    <aside class="msg-sidebar">
+        <div class="sidebar-header">消息列表</div>
+        <div class="msg-list" id="msgList">
+            <!-- 动态渲染 -->
+        </div>
+    </aside>
+
+    <!-- 中间聊天区域 -->
+    <main class="msg-main">
+        <div class="msg-header" id="chatHeader">
+            <span id="chatTitle">EcoPub官方店</span>
+            <span class="chat-status" id="chatStatus">在线</span>
+        </div>
+        <div class="chat-window" id="chatWindow"></div>
+        <div id="inputAreaContainer">
+            <div class="chat-toolbar">
+                <span class="tool-icon" id="emojiBtn">😊</span>
+                <span class="tool-icon" onclick="document.getElementById('fileInput').click()">🖼️</span>
+                <span class="tool-icon" onclick="document.getElementById('fileInput').click()">📎</span>
+                <div id="emojiPanel" class="emoji-panel hidden">
+                    <div class="emoji-list">
+                        <span onclick="addEmoji('😊')">😊</span><span onclick="addEmoji('😂')">😂</span>
+                        <span onclick="addEmoji('🤣')">🤣</span><span onclick="addEmoji('😍')">😍</span>
+                        <span onclick="addEmoji('😎')">😎</span><span onclick="addEmoji('🤔')">🤔</span>
+                        <span onclick="addEmoji('👍')">👍</span><span onclick="addEmoji('🙌')">🙌</span>
+                        <span onclick="addEmoji('🌿')">🌿</span><span onclick="addEmoji('♻️')">♻️</span>
+                        <span onclick="addEmoji('🔋')">🔋</span><span onclick="addEmoji('💚')">💚</span>
+                        <span onclick="addEmoji('🎉')">🎉</span><span onclick="addEmoji('✅')">✅</span>
+                    </div>
+                </div>
+            </div>
+            <div class="input-area">
+                <textarea id="msgInput" placeholder="输入消息..." onkeypress="handleEnter(event)"></textarea>
+                <div class="input-footer">
+                    <button class="btn-send" onclick="sendMsg()">发送</button>
+                </div>
+            </div>
+        </div>
+        <input type="file" id="fileInput" style="display: none;" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.zip">
+    </main>
+
+    <!-- 右侧面板 -->
+    <aside class="msg-detail-panel" id="detailPanel">
+        <div class="detail-section" id="shopInfoPanel">
+            <!-- 动态渲染店铺信息 -->
+        </div>
+        <div class="detail-section" id="goodsPanel">
+            <!-- 动态渲染推荐商品 -->
+        </div>
+    </aside>
+</div>
+
+<script>
+// ========== 聊天数据 ==========
+let chatList = [
+    { id: 'shop', name: 'EcoPub官方店', avatar: '🌿', lastMsg: '欢迎光临！', lastTime: '刚刚', unread: 0, isNotice: false, online: true, shopLogo: '🌿', shopName: 'EcoPub官方旗舰店', goods: { name: '太阳能充电宝', price: 129, img: '🔋' } },
+    { id: 'system', name: '系统通知', avatar: '📢', lastMsg: '您有积分即将到期', lastTime: '昨天', unread: 2, isNotice: true },
+    { id: 'service', name: '官方客服', avatar: '🎧', lastMsg: '您好，请问有什么可以帮您？', lastTime: '10:30', unread: 0, isNotice: false, online: true, shopLogo: '🎧', shopName: 'EcoGov官方客服', goods: null }
+];
+
+let chatMessages = {
+    'shop': [
+        { role: 'other', content: '您好！我是 EcoPub 官方店的小绿，有什么可以帮您？', time: '10:30', type: 'text' }
+    ],
+    'system': [
+        { title: '🌱 环保积分到账', content: '由于您参与了旧物回收，50积分已发放。', time: '10:30' },
+        { title: '⚠️ 积分过期提醒', content: '您的 20 积分将于本月底过期。', time: '昨天' }
+    ],
+    'service': [
+        { role: 'other', content: '您好，我是官方客服，请问您遇到什么问题？', time: '09:00', type: 'text' }
+    ]
+};
+
+let currentChatId = 'shop';
+
+// ========== 渲染左侧消息列表 ==========
+function renderChatList() {
+    const container = document.getElementById('msgList');
+    container.innerHTML = chatList.map(chat => `
+        <div class="chat-item ${currentChatId === chat.id ? 'active' : ''}" onclick="switchChat('${chat.id}')">
+            <div class="avatar" style="background: #e8f5e9;">${chat.avatar}</div>
+            <div class="msg-info">
+                <div class="msg-top">
+                    <span class="msg-name">${chat.name}</span>
+                    <span class="msg-time">${chat.lastTime}</span>
+                </div>
+                <div class="last-msg">${chat.lastMsg}</div>
+            </div>
+            ${chat.unread > 0 ? `<div class="unread-badge">${chat.unread}</div>` : ''}
+        </div>
+    `).join('');
+}
+
+// ========== 渲染聊天窗口 ==========
+function renderMessages() {
+    const windowEl = document.getElementById('chatWindow');
+    const chat = chatList.find(c => c.id === currentChatId);
+    const messages = chatMessages[currentChatId] || [];
+    
+    if (!chat) return;
+    
+    let html = '';
+    if (chat.isNotice) {
+        messages.forEach(msg => {
+            html += `
+                <div class="notice-card">
+                    <div class="notice-title">${msg.title} <span class="notice-time">${msg.time}</span></div>
+                    <div class="notice-content">${msg.content}</div>
+                    <div class="notice-link" onclick="alert('查看详情')">查看详情 →</div>
+                </div>
+            `;
+        });
+    } else {
+        messages.forEach(msg => {
+            if (msg.type === 'image') {
+                html += `
+                    <div class="bubble-wrapper ${msg.role}">
+                        <div class="bubble ${msg.role} transparent">
+                            <img src="${msg.content}" class="chat-img" onclick="viewImage('${msg.content}')">
+                        </div>
+                    </div>
+                `;
+            } else if (msg.type === 'file') {
+                html += `
+                    <div class="bubble-wrapper ${msg.role}">
+                        <div class="bubble ${msg.role} transparent">
+                            <div class="file-card" onclick="downloadFile('${msg.fileData}', '${msg.fileName}')">
+                                <span style="font-size: 24px;">📄</span>
+                                <div>
+                                    <div style="font-weight: bold; font-size: 13px;">${msg.fileName}</div>
+                                    <div style="font-size: 11px; color: #888;">点击下载</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                html += `
+                    <div class="bubble-wrapper ${msg.role}">
+                        <div class="bubble ${msg.role}">${msg.content}</div>
+                    </div>
+                `;
+            }
+        });
+    }
+    windowEl.innerHTML = html;
+    windowEl.scrollTop = windowEl.scrollHeight;
+    
+    // 更新右侧面板
+    renderDetailPanel(chat);
+}
+
+// ========== 渲染右侧面板 ==========
+function renderDetailPanel(chat) {
+    if (!chat || chat.isNotice) return;
+    
+    // 店铺信息
+    document.getElementById('shopInfoPanel').innerHTML = `
+        <div class="section-title">店铺信息</div>
+        <div class="shop-card">
+            <div class="shop-logo">${chat.shopLogo || '🌿'}</div>
+            <div class="shop-name">${chat.shopName || chat.name}</div>
+            <button class="btn-outline" onclick="alert('进入店铺')">进入店铺</button>
+        </div>
+    `;
+    
+    // 推荐商品
+    if (chat.goods) {
+        document.getElementById('goodsPanel').innerHTML = `
+            <div class="section-title">正在咨询</div>
+            <div class="goods-card">
+                <div class="goods-img">${chat.goods.img}</div>
+                <div class="goods-title">${chat.goods.name}</div>
+                <div class="goods-price">¥${chat.goods.price}</div>
+                <button class="btn-outline" onclick="sendGoodsLink()">发送链接</button>
+            </div>
+        `;
+    } else {
+        document.getElementById('goodsPanel').innerHTML = `
+            <div class="section-title">推荐商品</div>
+            <div class="goods-card">
+                <div class="goods-img">🛍️</div>
+                <div class="goods-title">逛逛店铺更多好物</div>
+                <button class="btn-outline" onclick="alert('去逛逛')">去逛逛</button>
+            </div>
+        `;
+    }
+}
+
+// ========== 切换聊天 ==========
+function switchChat(chatId) {
+    currentChatId = chatId;
+    const chat = chatList.find(c => c.id === chatId);
+    
+    // 清除未读
+    if (chat && chat.unread > 0) {
+        chat.unread = 0;
+    }
+    
+    // 更新UI
+    renderChatList();
+    document.getElementById('chatTitle').innerText = chat ? chat.name : '';
+    document.getElementById('chatStatus').innerText = (chat && !chat.isNotice && chat.online) ? '在线' : '';
+    
+    // 显示/隐藏输入区
+    const inputContainer = document.getElementById('inputAreaContainer');
+    const detailPanel = document.getElementById('detailPanel');
+    if (chat && chat.isNotice) {
+        inputContainer.classList.add('hidden');
+        detailPanel.classList.add('hidden');
+    } else {
+        inputContainer.classList.remove('hidden');
+        detailPanel.classList.remove('hidden');
+    }
+    
+    renderMessages();
+}
+
+// ========== 发送消息 ==========
+function sendMsg() {
+    const input = document.getElementById('msgInput');
+    const text = input.value.trim();
+    if (!text || currentChatId === 'system') return;
+    
+    // 添加消息
+    if (!chatMessages[currentChatId]) chatMessages[currentChatId] = [];
+    chatMessages[currentChatId].push({
+        role: 'me',
+        content: text,
+        time: new Date().toLocaleTimeString(),
+        type: 'text'
+    });
+    
+    // 更新最后一条消息
+    const chat = chatList.find(c => c.id === currentChatId);
+    if (chat) {
+        chat.lastMsg = text;
+        chat.lastTime = '刚刚';
+    }
+    
+    renderMessages();
+    renderChatList();
+    input.value = '';
+    
+    // 模拟自动回复
+    setTimeout(() => {
+        chatMessages[currentChatId].push({
+            role: 'other',
+            content: '收到您的消息，我们会尽快处理！',
+            time: new Date().toLocaleTimeString(),
+            type: 'text'
+        });
+        renderMessages();
+    }, 1000);
+}
+
+// ========== 发送商品链接 ==========
+function sendGoodsLink() {
+    const chat = chatList.find(c => c.id === currentChatId);
+    if (!chat || !chat.goods) return;
+    
+    chatMessages[currentChatId].push({
+        role: 'me',
+        content: `我想咨询商品：【${chat.goods.name}】`,
+        time: new Date().toLocaleTimeString(),
+        type: 'text'
+    });
+    renderMessages();
+}
+
+// ========== 图片查看 ==========
+function viewImage(src) {
+    const overlay = document.createElement('div');
+    overlay.style.cssText = `position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:10000; display:flex; align-items:center; justify-content:center; cursor:zoom-out;`;
+    const img = document.createElement('img');
+    img.src = src;
+    img.style.cssText = `max-width:90%; max-height:90%; border-radius:8px;`;
+    overlay.appendChild(img);
+    document.body.appendChild(overlay);
+    overlay.onclick = () => document.body.removeChild(overlay);
+}
+
+// ========== 文件下载 ==========
+function downloadFile(data, fileName) {
+    const link = document.createElement('a');
+    link.href = data;
+    link.download = fileName;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+}
+
+// ========== 文件上传处理 ==========
+document.getElementById('fileInput').addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (!file || currentChatId === 'system') return;
+    
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+        if (file.type.startsWith('image/')) {
+            chatMessages[currentChatId].push({
+                role: 'me',
+                content: ev.target.result,
+                time: new Date().toLocaleTimeString(),
+                type: 'image'
+            });
+        } else {
+            chatMessages[currentChatId].push({
+                role: 'me',
+                content: '',
+                time: new Date().toLocaleTimeString(),
+                type: 'file',
+                fileName: file.name,
+                fileData: ev.target.result
+            });
+        }
+        renderMessages();
+        
+        // 更新最后一条消息
+        const chat = chatList.find(c => c.id === currentChatId);
+        if (chat) {
+            chat.lastMsg = `[文件] ${file.name}`;
+            chat.lastTime = '刚刚';
+            renderChatList();
+        }
+    };
+    reader.readAsDataURL(file);
+    this.value = '';
+});
+
+// ========== 表情功能 ==========
+const emojiBtn = document.getElementById('emojiBtn');
+const emojiPanel = document.getElementById('emojiPanel');
+emojiBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    emojiPanel.classList.toggle('hidden');
+});
+document.addEventListener('click', () => emojiPanel.classList.add('hidden'));
+emojiPanel.addEventListener('click', (e) => e.stopPropagation());
+
+function addEmoji(emoji) {
+    const input = document.getElementById('msgInput');
+    input.value += emoji;
+    input.focus();
+}
+
+function handleEnter(e) {
+    if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        sendMsg();
+    }
+}
+
+// ========== 初始化 ==========
+renderChatList();
+switchChat('shop');
+</script>
+
+</body>
+</html>

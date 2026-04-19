@@ -1,0 +1,4148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>EcoGov - 绿色生活公众服务平台</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary-green: #29a672;
+            --primary-dark: #1f8a5c;
+            --bg-gray: #f4f7fc;
+            --text-dark: #1e293b;
+            --text-sub: #64748b;
+            --border-color: #e2e8f0;
+            --warning: #e67e22;
+            --danger: #e74c3c;
+            --info: #3498db;
+            --success: #27ae60;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-gray);
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* 头部导航 */
+        header {
+            background: white;
+            padding: 12px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+        }
+
+        .logo {
+            font-weight: bold;
+            font-size: 22px;
+            color: var(--primary-green);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        nav {
+            display: flex;
+            gap: 24px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #666;
+            font-size: 15px;
+            transition: 0.2s;
+            padding-bottom: 4px;
+            cursor: pointer;
+        }
+
+        nav a:hover {
+            color: var(--primary-green);
+        }
+
+        nav a.active {
+            color: var(--primary-green);
+            border-bottom: 2px solid var(--primary-green);
+        }
+
+        .user-area {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .cart-icon, .msg-icon {
+            font-size: 20px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background: var(--danger);
+            color: white;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 50%;
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            background: var(--primary-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* 主内容 - 宽度改为90% */
+        .main-content {
+            max-width: 90%;
+            margin: 0 auto;
+            padding: 24px 0;
+        }
+
+        /* 卡片样式 */
+        .card {
+            background: #fff;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+            transition: all 0.2s;
+        }
+
+        .card:hover {
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            padding-left: 12px;
+            border-left: 4px solid var(--primary-green);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* 轮播图 - 加高 */
+        .hero-section {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            border-radius: 24px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 80px;
+        }
+
+        .slide.active {
+            opacity: 1;
+            z-index: 1;
+        }
+
+        .slide-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .slide-content {
+            color: white;
+            max-width: 55%;
+            z-index: 2;
+        }
+
+        .slide-tag {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 6px 18px;
+            border-radius: 30px;
+            font-size: 14px;
+            margin-bottom: 16px;
+            backdrop-filter: blur(4px);
+        }
+
+        .slide-content h2 {
+            font-size: 32px;
+            margin-bottom: 16px;
+        }
+
+        .slide-content p {
+            font-size: 16px;
+            opacity: 0.9;
+            margin-bottom: 24px;
+        }
+
+        .slide-btn {
+            background: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            color: #333;
+            font-size: 15px;
+        }
+
+        .carousel-indicators {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+            z-index: 10;
+        }
+
+        .indicator {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+        }
+
+        .indicator.active {
+            width: 28px;
+            border-radius: 10px;
+            background: white;
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.2);
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            color: white;
+            font-size: 22px;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .prev { left: 20px; }
+        .next { right: 20px; }
+
+        /* 快捷入口 - 6个卡片合并 */
+       /* 快捷入口卡片样式 */
+.quick-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 16px;
+    margin-bottom: 30px;
+}
+
+.quick-card {
+    background: white;
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
+    padding: 16px 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.quick-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.quick-icon {
+    font-size: 24px;
+    margin-bottom: 8px;
+    color: var(--primary-green);
+}
+
+.quick-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-dark);
+}
+
+        /* 两列布局 */
+        .two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        /* 商品卡片 */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .product-img {
+            height: 160px;
+            background: linear-gradient(135deg, #e8f5e9, #c8e6d9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+        }
+
+        .product-info {
+            padding: 16px;
+        }
+
+        .product-title {
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .product-price {
+            color: var(--danger);
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .product-origin {
+            font-size: 12px;
+            color: #888;
+            text-decoration: line-through;
+        }
+
+        .green-badge {
+            display: inline-block;
+            background: #e8f5e9;
+            color: var(--primary-green);
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 20px;
+            margin-top: 8px;
+        }
+
+        /* 积分卡片 */
+        .points-card {
+            background: linear-gradient(135deg, #29a672, #1f8a5c);
+            color: white;
+            border-radius: 20px;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .points-value {
+            font-size: 36px;
+            font-weight: bold;
+        }
+
+        /* 活动列表 */
+        .activity-item {
+            display: flex;
+            gap: 16px;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-icon {
+            width: 48px;
+            height: 48px;
+            background: #e8f5e9;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        /* 按钮 */
+        .btn-primary {
+            background: var(--primary-green);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .btn-outline {
+            background: white;
+            border: 1px solid var(--border-color);
+            padding: 8px 16px;
+            border-radius: 30px;
+            cursor: pointer;
+        }
+
+        /* 右下角固定工具栏 */
+        .side-toolbar {
+            position: fixed;
+            right: 24px;
+            bottom: 100px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            z-index: 999;
+        }
+
+        .toolbar-item {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+            transition: all 0.3s ease;
+        }
+
+        .toolbar-item:hover {
+            background: var(--primary-green);
+            transform: translateX(-5px);
+        }
+
+        .toolbar-icon {
+            font-size: 22px;
+            transition: all 0.3s;
+        }
+
+        .toolbar-item:hover .toolbar-icon {
+            filter: brightness(0) invert(1);
+        }
+
+        .toolbar-text {
+            position: absolute;
+            right: 58px;
+            background: var(--primary-green);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+
+        .toolbar-text::after {
+            content: '';
+            position: absolute;
+            right: -5px;
+            top: 50%;
+            transform: translateY(-50%);
+            border-left: 5px solid var(--primary-green);
+            border-top: 5px solid transparent;
+            border-bottom: 5px solid transparent;
+        }
+
+        .toolbar-item:hover .toolbar-text {
+            opacity: 1;
+            visibility: visible;
+            right: 62px;
+        }
+
+        /* 弹窗 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 24px;
+            width: 500px;
+            max-width: 90%;
+            padding: 24px;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .quiz-option {
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .quiz-option:hover {
+            border-color: var(--primary-green);
+        }
+        .quiz-option.selected {
+            background: #e8f5e9;
+            border-color: var(--primary-green);
+        }
+
+        /* 页脚 */
+        footer {
+            background: #2b333e;
+            color: white;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 1000px) {
+            .quick-grid { grid-template-columns: repeat(3, 1fr); }
+            .two-columns { grid-template-columns: 1fr; }
+            .product-grid { grid-template-columns: repeat(2, 1fr); }
+            .main-content { max-width: 95%; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo"><i class="fas fa-leaf"></i> EcoGov · 绿动生活</div>
+        <nav>
+            <a href="#" class="active" id="homeNav">首页</a>
+            <a href="#" id="mallNav">绿色商城</a>
+            <a href="#" id="pointsNav">碳积分</a>
+            <a href="#" id="profileNav">我的</a>
+        </nav>
+        <div class="user-area">
+            <div class="cart-icon" id="cartIcon"><i class="fas fa-shopping-cart"></i><span class="cart-badge">0</span></div>
+            <div class="msg-icon"><i class="fas fa-bell"></i></div>
+            <div class="user-avatar"><i class="fas fa-user"></i></div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        
+        <!-- ========== 首页内容 ========== -->
+        <div id="homePage">
+            <!-- 轮播图 -->
+           <!-- 轮播图板块 -->
+<!-- 轮播图板块（含热力图幻灯片 + 固定功能） -->
+<div class="hero-section" id="publicCarousel">
+    <div class="carousel-container">
+        <!-- 幻灯片1：绿色行动 -->
+        <div class="slide active">
+            <div class="slide-bg" style="background: linear-gradient(135deg, #1a8a5c, #29a672);"></div>
+            <div class="slide-content">
+                <div class="slide-tag">🌿 绿色行动</div>
+                <h2>参与垃圾分类，赢取碳积分</h2>
+                <p>每日签到、参与环保活动，积分可兑换精美绿能商品</p>
+                <button class="slide-btn" onclick="window.dispatchEvent(new CustomEvent('showPoints'))">立即参与 →</button>
+            </div>
+            <div class="slide-icon"><i class="fas fa-recycle"></i></div>
+        </div>
+        
+        <!-- 幻灯片2：绿色消费 -->
+        <div class="slide">
+            <div class="slide-bg" style="background: linear-gradient(135deg, #e67e22, #f39c12);"></div>
+            <div class="slide-content">
+                <div class="slide-tag">🛒 绿色消费</div>
+                <h2>绿色商品限时特惠</h2>
+                <p>购买环保认证商品，享双倍碳积分</p>
+                <button class="slide-btn" onclick="window.dispatchEvent(new CustomEvent('showMall'))">立即抢购 →</button>
+            </div>
+            <div class="slide-icon"><i class="fas fa-shopping-bag"></i></div>
+        </div>
+        
+        <!-- 幻灯片3：环保资讯 -->
+        <div class="slide">
+            <div class="slide-bg" style="background: linear-gradient(135deg, #2980b9, #3498db);"></div>
+            <div class="slide-content">
+                <div class="slide-tag">📢 环保资讯</div>
+                <h2>新版垃圾分类条例正式实施</h2>
+                <p>了解最新政策，共建绿色家园</p>
+                <button class="slide-btn" onclick="alert('环保资讯详情页开发中')">了解更多 →</button>
+            </div>
+            <div class="slide-icon"><i class="fas fa-newspaper"></i></div>
+        </div>
+        
+        <!-- 幻灯片4：区域碳治理热力图 -->
+        <div class="slide">
+            <div class="slide-bg" style="background: linear-gradient(135deg, #1a2a3a, #0d1a2a);"></div>
+            <div class="heatmap-slide-content">
+                <div class="slide-tag">🔥 碳治理热力图</div>
+                <h2>区域碳治理热点分布</h2>
+                <div class="heatmap-canvas-wrapper">
+                    <canvas id="heatmapCanvas" width="500" height="200" style="width:100%; height:auto; border-radius:12px;"></canvas>
+                </div>
+                <div class="heatmap-legend">
+                    <span><i class="fas fa-square" style="color: #e74c3c;"></i> 高排放区</span>
+                    <span><i class="fas fa-square" style="color: #f39c12;"></i> 中度排放区</span>
+                    <span><i class="fas fa-square" style="color: #29a672;"></i> 低碳示范区</span>
+                </div>
+                <div class="heatmap-stats">
+                    <span>📊 今日碳排放: <strong>128.5</strong> μg/m³</span>
+                    <span>🏭 监控企业: <strong>32</strong> 家</span>
+                </div>
+                <button class="slide-btn" onclick="alert('查看详细碳数据')">查看详情 →</button>
+            </div>
+            <div class="slide-icon"><i class="fas fa-fire"></i></div>
+        </div>
+    </div>
+    
+    <!-- 固定/解锁按钮 -->
+    <div class="carousel-pin-btn" id="carouselPinBtn">
+        <i class="fas fa-thumbtack"></i>
+    </div>
+    
+    <!-- 指示点 -->
+    <div class="carousel-indicators" id="carouselIndicators">
+        <span class="indicator active" data-index="0"></span>
+        <span class="indicator" data-index="1"></span>
+        <span class="indicator" data-index="2"></span>
+        <span class="indicator" data-index="3"></span>
+    </div>
+    
+    <!-- 左右箭头 -->
+    <button class="carousel-btn prev" id="carouselPrev">❮</button>
+    <button class="carousel-btn next" id="carouselNext">❯</button>
+</div>
+
+<style>
+/* 轮播图容器 */
+.hero-section {
+    position: relative;
+    width: 100%;
+    height: 450px;
+    border-radius: 24px;
+    overflow: hidden;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.carousel-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 60px;
+}
+
+.slide.active {
+    opacity: 1;
+    z-index: 1;
+}
+
+.slide-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+.slide-content {
+    color: white;
+    max-width: 50%;
+    z-index: 2;
+}
+
+.heatmap-slide-content {
+    color: white;
+    max-width: 55%;
+    z-index: 2;
+}
+
+.heatmap-slide-content h2 {
+    font-size: 28px;
+    margin-bottom: 16px;
+}
+
+.heatmap-canvas-wrapper {
+    background: rgba(0,0,0,0.3);
+    border-radius: 16px;
+    padding: 8px;
+    margin: 16px 0;
+}
+
+#heatmapCanvas {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    background: #1a2a3a;
+}
+
+.heatmap-legend {
+    display: flex;
+    gap: 20px;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.heatmap-stats {
+    display: flex;
+    gap: 24px;
+    font-size: 13px;
+    margin-bottom: 16px;
+    background: rgba(255,255,255,0.15);
+    padding: 8px 16px;
+    border-radius: 30px;
+    display: inline-block;
+}
+
+.heatmap-stats span {
+    margin-right: 20px;
+}
+
+.slide-tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    padding: 6px 18px;
+    border-radius: 30px;
+    font-size: 14px;
+    margin-bottom: 16px;
+    backdrop-filter: blur(4px);
+}
+
+.slide-content h2, .heatmap-slide-content h2 {
+    font-size: 32px;
+    margin-bottom: 16px;
+}
+
+.slide-btn {
+    background: white;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 40px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #333;
+    font-size: 15px;
+    transition: 0.2s;
+}
+
+.slide-btn:hover {
+    transform: translateX(5px);
+}
+
+.slide-icon {
+    font-size: 120px;
+    opacity: 0.3;
+}
+
+/* 固定按钮 */
+.carousel-pin-btn {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    z-index: 20;
+    background: rgba(255,255,255,0.85);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    backdrop-filter: blur(4px);
+}
+
+.carousel-pin-btn:hover {
+    background: white;
+    transform: scale(1.05);
+}
+
+.carousel-pin-btn i {
+    font-size: 18px;
+    color: #666;
+    transition: 0.2s;
+}
+
+/* 固定状态 */
+.carousel-pin-btn.pinned {
+    background: #29a672;
+}
+
+.carousel-pin-btn.pinned i {
+    color: white;
+    transform: rotate(45deg);
+}
+
+.hero-section.pinned .carousel-btn,
+.hero-section.pinned .indicator {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+/* 轮播控制按钮 */
+.carousel-indicators {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 12px;
+    z-index: 10;
+}
+
+.indicator {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.5);
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.indicator.active {
+    width: 28px;
+    border-radius: 10px;
+    background: white;
+}
+
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255,255,255,0.2);
+    border: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+    z-index: 10;
+    backdrop-filter: blur(4px);
+    transition: 0.2s;
+}
+
+.carousel-btn:hover {
+    background: rgba(255,255,255,0.4);
+}
+
+.prev { left: 20px; }
+.next { right: 20px; }
+
+@media (max-width: 900px) {
+    .hero-section { height: 520px; }
+    .slide-content, .heatmap-slide-content { max-width: 100%; text-align: center; }
+    .slide-icon { display: none; }
+    .heatmap-stats { display: flex; flex-direction: column; gap: 6px; background: transparent; padding: 0; }
+}
+</style>
+
+<script>
+// ========== 轮播图独立脚本（不污染全局） ==========
+(function() {
+    let currentIdx = 0;
+    let autoTimer = null;
+    let isLocked = false;
+    
+    const slides = document.querySelectorAll('#publicCarousel .slide');
+    const indicators = document.querySelectorAll('#publicCarousel .indicator');
+    const heroSection = document.getElementById('publicCarousel');
+    const pinBtn = document.getElementById('carouselPinBtn');
+    const prevBtn = document.getElementById('carouselPrev');
+    const nextBtn = document.getElementById('carouselNext');
+    
+    // 热力图数据
+    const heatPoints = [
+        { x: 0.15, y: 0.25, intensity: 0.9, name: "城北工业区", value: "328μg/m³", color: [231,76,60] },
+        { x: 0.35, y: 0.55, intensity: 0.6, name: "城南开发区", value: "156μg/m³", color: [243,156,18] },
+        { x: 0.55, y: 0.35, intensity: 0.2, name: "生态科技园", value: "42μg/m³", color: [41,166,114] },
+        { x: 0.72, y: 0.65, intensity: 0.85, name: "化工园区", value: "412μg/m³", color: [231,76,60] },
+        { x: 0.82, y: 0.28, intensity: 0.5, name: "物流产业园", value: "178μg/m³", color: [243,156,18] },
+        { x: 0.25, y: 0.78, intensity: 0.15, name: "高新软件园", value: "38μg/m³", color: [41,166,114] },
+        { x: 0.48, y: 0.82, intensity: 0.7, name: "钢铁产业区", value: "298μg/m³", color: [231,76,60] }
+    ];
+    
+    function drawHeatmap() {
+        const canvas = document.getElementById('heatmapCanvas');
+        if (!canvas) return;
+        const container = canvas.parentElement;
+        const width = container.clientWidth;
+        const height = 200;
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        
+        ctx.fillStyle = '#1a2a3a';
+        ctx.fillRect(0, 0, width, height);
+        
+        // 网格
+        ctx.strokeStyle = 'rgba(255,255,255,0.1)';
+        for (let i = 0; i <= 8; i++) {
+            ctx.beginPath();
+            ctx.moveTo(i * width / 8, 0);
+            ctx.lineTo(i * width / 8, height);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(0, i * height / 8);
+            ctx.lineTo(width, i * height / 8);
+            ctx.stroke();
+        }
+        
+        // 热力点
+        heatPoints.forEach(p => {
+            const x = p.x * width;
+            const y = p.y * height;
+            const radius = 25 + p.intensity * 15;
+            const grd = ctx.createRadialGradient(x, y, 5, x, y, radius);
+            grd.addColorStop(0, `rgba(${p.color[0]}, ${p.color[1]}, ${p.color[2]}, 0.8)`);
+            grd.addColorStop(0.6, `rgba(${p.color[0]}, ${p.color[1]}, ${p.color[2]}, 0.3)`);
+            grd.addColorStop(1, `rgba(${p.color[0]}, ${p.color[1]}, ${p.color[2]}, 0)`);
+            ctx.fillStyle = grd;
+            ctx.beginPath();
+            ctx.arc(x, y, radius, 0, Math.PI * 2);
+            ctx.fill();
+            
+            ctx.fillStyle = `rgb(${p.color[0]}, ${p.color[1]}, ${p.color[2]})`;
+            ctx.beginPath();
+            ctx.arc(x, y, 5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = 'white';
+            ctx.font = '10px "Segoe UI"';
+            ctx.fillText(p.name, x - 20, y - 10);
+            ctx.fillStyle = `rgb(${p.color[0]}, ${p.color[1]}, ${p.color[2]})`;
+            ctx.fillText(p.value, x - 18, y + 4);
+        });
+    }
+    
+    function showSlide(index) {
+        if (isLocked) return;
+        if (index < 0) index = slides.length - 1;
+        if (index >= slides.length) index = 0;
+        slides.forEach((s, i) => {
+            s.classList.toggle('active', i === index);
+            if (indicators[i]) indicators[i].classList.toggle('active', i === index);
+        });
+        currentIdx = index;
+        if (currentIdx === 3) setTimeout(drawHeatmap, 50);
+    }
+    
+    function nextSlide() { showSlide(currentIdx + 1); resetTimer(); }
+    function prevSlide() { showSlide(currentIdx - 1); resetTimer(); }
+    
+    function resetTimer() {
+        if (autoTimer) clearInterval(autoTimer);
+        if (!isLocked) autoTimer = setInterval(() => showSlide(currentIdx + 1), 6000);
+    }
+    
+    function toggleLock() {
+        isLocked = !isLocked;
+        if (isLocked) {
+            pinBtn.classList.add('pinned');
+            heroSection.classList.add('pinned');
+            if (autoTimer) clearInterval(autoTimer);
+        } else {
+            pinBtn.classList.remove('pinned');
+            heroSection.classList.remove('pinned');
+            resetTimer();
+        }
+    }
+    
+    // 绑定事件
+    if (prevBtn) prevBtn.onclick = prevSlide;
+    if (nextBtn) nextBtn.onclick = nextSlide;
+    if (pinBtn) pinBtn.onclick = toggleLock;
+    
+    indicators.forEach((ind, idx) => {
+        ind.onclick = () => { if (!isLocked) { showSlide(idx); resetTimer(); } };
+    });
+    
+    heroSection?.addEventListener('mouseenter', () => { if (!isLocked && autoTimer) clearInterval(autoTimer); });
+    heroSection?.addEventListener('mouseleave', () => { if (!isLocked) resetTimer(); });
+    window.addEventListener('resize', () => { if (currentIdx === 3) drawHeatmap(); });
+    
+    showSlide(0);
+    resetTimer();
+})();
+</script>
+
+           <!-- 快捷入口 - 6个简约图标卡片 -->
+<div class="quick-grid">
+    <div class="quick-card" onclick="showCartPage()">
+        <div class="quick-icon"><i class="fas fa-shopping-cart"></i></div>
+        <div class="quick-label">购物车</div>
+    </div>
+    <div class="quick-card" onclick="showPointsPage()">
+        <div class="quick-icon"><i class="fas fa-exchange-alt"></i></div>
+        <div class="quick-label">积分兑换</div>
+    </div>
+    <div class="quick-card" onclick="showProfilePage()">
+        <div class="quick-icon"><i class="fas fa-clipboard-list"></i></div>
+        <div class="quick-label">我的订单</div>
+    </div>
+    <div class="quick-card" onclick="openReport()">
+        <div class="quick-icon"><i class="fas fa-flag-checkered"></i></div>
+        <div class="quick-label">监督举报</div>
+    </div>
+    <div class="quick-card" onclick="openActivity()">
+        <div class="quick-icon"><i class="fas fa-tree"></i></div>
+        <div class="quick-label">环保活动</div>
+    </div>
+    <div class="quick-card" onclick="openPolicy()">
+        <div class="quick-icon"><i class="fas fa-file-alt"></i></div>
+        <div class="quick-label">政策浏览</div>
+    </div>
+</div>
+
+            <!-- 我的碳积分卡片 -->
+            <div class="points-card">
+                <div>
+                    <div style="font-size: 14px; opacity: 0.8;">我的碳积分</div>
+                    <div class="points-value" id="pointsValue">1,280</div>
+                    <div>≈ 可兑换 128元 绿能商品</div>
+                </div>
+                <div><i class="fas fa-coins" style="font-size: 48px; opacity: 0.8;"></i></div>
+            </div>
+
+            <!-- 热门推荐商品 -->
+            <div class="card">
+                <div class="card-title">
+                    <span>🔥 热门推荐 · 绿色商品</span>
+                    <a href="#" style="font-size: 12px; color: var(--primary-green);" onclick="showMallPage()">查看更多 →</a>
+                </div>
+                <div class="product-grid">
+                    <div class="product-card" onclick="addToCart(1)">
+                        <div class="product-img"><i class="fas fa-recycle"></i></div>
+                        <div class="product-info">
+                            <div class="product-title">可降解餐具套装</div>
+                            <div class="product-price">¥89.90 <span class="product-origin">¥129</span></div>
+                            <div class="green-badge"><i class="fas fa-leaf"></i> 绿色认证</div>
+                        </div>
+                    </div>
+                    <div class="product-card" onclick="addToCart(2)">
+                        <div class="product-img"><i class="fas fa-bottle-water"></i></div>
+                        <div class="product-info">
+                            <div class="product-title">不锈钢环保水杯</div>
+                            <div class="product-price">¥59.00 <span class="product-origin">¥99</span></div>
+                            <div class="green-badge"><i class="fas fa-leaf"></i> 节能产品</div>
+                        </div>
+                    </div>
+                    <div class="product-card" onclick="addToCart(3)">
+                        <div class="product-img"><i class="fas fa-solar-panel"></i></div>
+                        <div class="product-info">
+                            <div class="product-title">太阳能充电宝</div>
+                            <div class="product-price">¥129.00 <span class="product-origin">¥199</span></div>
+                            <div class="green-badge"><i class="fas fa-leaf"></i> 清洁能源</div>
+                        </div>
+                    </div>
+                    <div class="product-card" onclick="addToCart(4)">
+                        <div class="product-img"><i class="fas fa-tree"></i></div>
+                        <div class="product-info">
+                            <div class="product-title">绿植盆栽礼盒</div>
+                            <div class="product-price">¥39.90 <span class="product-origin">¥68</span></div>
+                            <div class="green-badge"><i class="fas fa-leaf"></i> 碳中和</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 两列：环保资讯 + 积分任务 -->
+            <div class="two-columns">
+                <div class="card">
+                    <div class="card-title">
+                        <span>📰 环保资讯</span>
+                        <a href="#" style="font-size: 12px; color: var(--primary-green);" onclick="alert('更多资讯开发中')">更多 →</a>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon">📢</div>
+                        <div style="flex: 1;">
+                            <div style="font-weight: 600;">2026年绿色工厂专项补贴申请开启</div>
+                            <div style="font-size: 12px; color: #888;">截止日期：2026年5月31日</div>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon">🌿</div>
+                        <div style="flex: 1;">
+                            <div style="font-weight: 600;">新版《碳排放权交易管理办法》正式实施</div>
+                            <div style="font-size: 12px; color: #888;">2026年4月1日起执行</div>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon">🏆</div>
+                        <div style="flex: 1;">
+                            <div style="font-weight: 600;">12家绿色供应链示范企业名单公布</div>
+                            <div style="font-size: 12px; color: #888;">绿色制造标杆企业</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">
+                        <span>⭐ 积分任务 · 赚取碳积分</span>
+                        <a href="#" style="font-size: 12px; color: var(--primary-green);" onclick="showPointsPage()">更多任务 →</a>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon">✅</div>
+                        <div style="flex: 1;">
+                            <div style="font-weight: 600;">每日签到</div>
+                            <div style="font-size: 12px; color: #888;">+10 积分/天</div>
+                        </div>
+                        <button class="btn-outline" style="padding: 4px 12px;" onclick="dailySign()">去签到</button>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon">♻️</div>
+                        <div style="flex: 1;">
+                            <div style="font-weight: 600;">垃圾分类打卡</div>
+                            <div style="font-size: 12px; color: #888;">+50 积分/次</div>
+                        </div>
+                        <button class="btn-outline" style="padding: 4px 12px;" onclick="alert('打卡功能开发中')">去打卡</button>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon">📢</div>
+                        <div style="flex: 1;">
+                            <div style="font-weight: 600;">环保知识问答</div>
+                            <div style="font-size: 12px; color: #888;">+30 积分/次</div>
+                        </div>
+                        <button class="btn-outline" style="padding: 4px 12px;" onclick="startQuiz()">去答题</button>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon">🌱</div>
+                        <div style="flex: 1;">
+                            <div style="font-weight: 600;">参与线下植树活动</div>
+                            <div style="font-size: 12px; color: #888;">+200 积分/次</div>
+                        </div>
+                        <button class="btn-outline" style="padding: 4px 12px;" onclick="openActivity()">去报名</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 监督举报入口 -->
+            <div class="card" style="background: linear-gradient(135deg, #fff8e1, #fff3e0); border-color: #ffe0b2;">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
+                    <div>
+                        <div style="font-size: 18px; font-weight: bold;"><i class="fas fa-flag-checkered" style="color: var(--danger);"></i> 环境监督举报</div>
+                        <div style="color: #666; margin-top: 8px;">发现企业违规排放、破坏环境行为？立即举报，共建绿色家园</div>
+                    </div>
+                    <button class="btn-primary" style="background: var(--danger);" onclick="openReport()">我要举报 →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== 绿色商城页面 ========== -->
+        <!-- ========== 绿色商城板块 ========== -->
+<div id="mallPage" style="display: none;">
+    <div class="mall-layout">
+        <!-- 左侧分类导航栏（sticky固定，可滚动） -->
+        <aside class="mall-category-sidebar" id="mallSidebar">
+            <div class="category-header">
+                <i class="fas fa-list-ul"></i> 全部分类
+            </div>
+            <ul class="category-list" id="categoryList">
+                <li class="category-item active" data-category="all" onclick="filterByCategory('all')">
+                    <i class="fas fa-th-large"></i> 全部商品
+                    <span class="count" id="allCount">0</span>
+                </li>
+                <li class="category-item" data-category="daily" onclick="filterByCategory('daily')">
+                    <i class="fas fa-utensils"></i> 环保餐具
+                    <span class="count" id="dailyCount">0</span>
+                </li>
+                <li class="category-item" data-category="digital" onclick="filterByCategory('digital')">
+                    <i class="fas fa-battery-full"></i> 节能数码
+                    <span class="count" id="digitalCount">0</span>
+                </li>
+                <li class="category-item" data-category="home" onclick="filterByCategory('home')">
+                    <i class="fas fa-home"></i> 家居生活
+                    <span class="count" id="homeCount">0</span>
+                </li>
+                <li class="category-item" data-category="outdoor" onclick="filterByCategory('outdoor')">
+                    <i class="fas fa-tree"></i> 户外环保
+                    <span class="count" id="outdoorCount">0</span>
+                </li>
+                <li class="category-item" data-category="office" onclick="filterByCategory('office')">
+                    <i class="fas fa-pen"></i> 办公用品
+                    <span class="count" id="officeCount">0</span>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- 右侧商品区域 -->
+        <div class="mall-right-area">
+            <!-- 顶部工具栏 -->
+            <div class="mall-toolbar">
+                <div class="search-area">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="mallSearchInput" placeholder="搜索绿色商品..." onkeyup="searchGoods()">
+                </div>
+                <div class="toolbar-right">
+                    <div class="sort-area">
+                        <span>排序：</span>
+                        <select id="sortSelect" onchange="applyFilters()">
+                            <option value="default">默认排序</option>
+                            <option value="price_asc">价格从低到高</option>
+                            <option value="price_desc">价格从高到低</option>
+                            <option value="sales_desc">销量最高</option>
+                            <option value="newest">最新上架</option>
+                        </select>
+                    </div>
+                    <!-- 筛选按钮 -->
+                    <div class="filter-icon" onclick="openFilterDrawer()">
+                        <i class="fas fa-sliders-h"></i>
+                        <span>筛选</span>
+                        <span id="filterBadge" class="filter-badge" style="display: none;">●</span>
+                    </div>
+                    <div class="view-toggle">
+                        <i class="fas fa-th-large view-icon active" data-view="grid" onclick="switchView('grid')"></i>
+                        <i class="fas fa-list view-icon" data-view="list" onclick="switchView('list')"></i>
+                    </div>
+                    <div class="recommend-toggle">
+                        <i class="fas fa-robot"></i>
+                        <label class="switch">
+                            <input type="checkbox" id="recommendToggle" onchange="toggleRecommend()">
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 推荐提示条 -->
+            <div id="recommendTip" class="recommend-tip" style="display: none;">
+                <i class="fas fa-lightbulb"></i>
+                <span>根据您的浏览偏好，为您推荐以下绿色商品</span>
+                <button onclick="closeRecommendTip()">✕</button>
+            </div>
+
+            <!-- 商品展示区 -->
+            <div id="goodsContainer" class="goods-grid-view"></div>
+
+            <!-- 加载更多 -->
+            <div id="loadMoreBtn" class="load-more" onclick="loadMoreGoods()">
+                加载更多 <i class="fas fa-arrow-down"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- 筛选抽屉弹窗 -->
+    <div id="filterDrawer" class="filter-drawer" style="display: none;">
+        <div class="filter-drawer-content">
+            <div class="filter-drawer-header">
+                <span>筛选商品</span>
+                <button onclick="closeFilterDrawer()">&times;</button>
+            </div>
+            <div class="filter-drawer-body">
+                <!-- 价格区间 -->
+                <div class="filter-group">
+                    <div class="filter-group-title">💰 价格区间</div>
+                    <div class="filter-price-row">
+                        <input type="number" id="drawerMinPrice" placeholder="最低价" class="filter-input">
+                        <span>-</span>
+                        <input type="number" id="drawerMaxPrice" placeholder="最高价" class="filter-input">
+                    </div>
+                    <div class="filter-price-btns">
+                        <button class="filter-price-btn" onclick="setDrawerPrice(0, 50)">¥0-50</button>
+                        <button class="filter-price-btn" onclick="setDrawerPrice(50, 100)">¥50-100</button>
+                        <button class="filter-price-btn" onclick="setDrawerPrice(100, 200)">¥100-200</button>
+                        <button class="filter-price-btn" onclick="setDrawerPrice(200, 9999)">¥200+</button>
+                    </div>
+                </div>
+
+                <!-- 发货地 -->
+                <div class="filter-group">
+                    <div class="filter-group-title">📍 发货地</div>
+                    <div class="filter-checkbox-group" id="drawerShipFrom">
+                        <label><input type="checkbox" value="上海"> 上海</label>
+                        <label><input type="checkbox" value="北京"> 北京</label>
+                        <label><input type="checkbox" value="广东"> 广东</label>
+                        <label><input type="checkbox" value="浙江"> 浙江</label>
+                        <label><input type="checkbox" value="江苏"> 江苏</label>
+                    </div>
+                </div>
+
+                <!-- 发货时间 -->
+                <div class="filter-group">
+                    <div class="filter-group-title">⏰ 发货时间</div>
+                    <div class="filter-radio-group" id="drawerShipTime">
+                        <label><input type="radio" name="drawerShipTime" value="all" checked> 不限</label>
+                        <label><input type="radio" name="drawerShipTime" value="1"> 24小时内发货</label>
+                        <label><input type="radio" name="drawerShipTime" value="2"> 48小时内发货</label>
+                        <label><input type="radio" name="drawerShipTime" value="3"> 3天内发货</label>
+                    </div>
+                </div>
+
+                <!-- 绿色认证 -->
+                <div class="filter-group">
+                    <div class="filter-group-title">🌿 绿色认证</div>
+                    <label class="filter-checkbox-single">
+                        <input type="checkbox" id="drawerGreenOnly"> 仅看绿色认证商品
+                    </label>
+                </div>
+            </div>
+            <div class="filter-drawer-footer">
+                <button class="filter-reset-btn" onclick="resetDrawerFilters()">重置</button>
+                <button class="filter-confirm-btn" onclick="confirmFilters()">确定</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 商品详情弹窗 -->
+    <div id="goodsDetailModal" class="modal">
+        <div class="modal-content" style="width: 550px;">
+            <div class="modal-header">
+                <span id="detailTitle">商品详情</span>
+                <span onclick="closeModal('goodsDetailModal')" style="cursor:pointer; font-size:24px;">&times;</span>
+            </div>
+            <div id="detailContent"></div>
+            <div style="display: flex; gap: 12px; justify-content: flex-end; margin-top: 20px;">
+                <button class="btn-outline" onclick="closeModal('goodsDetailModal')">关闭</button>
+                <button class="btn-primary" id="detailAddCartBtn" onclick="">加入购物车</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+/* 商城布局 */
+.mall-layout {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+}
+
+/* 左侧分类导航栏 - sticky固定 + 可滚动 */
+.mall-category-sidebar {
+    width: 240px;
+    background: white;
+    border-radius: 20px;
+    border: 1px solid var(--border-color);
+    flex-shrink: 0;
+    position: sticky;
+    top: 80px;
+    max-height: calc(100vh - 100px);
+    overflow-y: auto;
+}
+
+.mall-category-sidebar::-webkit-scrollbar {
+    width: 4px;
+}
+.mall-category-sidebar::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+.mall-category-sidebar::-webkit-scrollbar-thumb {
+    background: var(--primary-green);
+    border-radius: 4px;
+}
+
+.category-header {
+    padding: 18px 20px;
+    font-weight: bold;
+    background: #f8fafc;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 15px;
+    position: sticky;
+    top: 0;
+    background: white;
+    z-index: 1;
+}
+.category-header i {
+    margin-right: 8px;
+    color: var(--primary-green);
+}
+
+.category-list {
+    list-style: none;
+    padding: 8px 0;
+}
+
+.category-item {
+    padding: 12px 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: 0.2s;
+    color: #555;
+    font-size: 14px;
+}
+.category-item i {
+    width: 24px;
+    color: #999;
+}
+.category-item:hover {
+    background: #f8fafc;
+    color: var(--primary-green);
+}
+.category-item.active {
+    background: #e8f5e9;
+    color: var(--primary-green);
+    border-left: 3px solid var(--primary-green);
+}
+.category-item.active i {
+    color: var(--primary-green);
+}
+.count {
+    margin-left: auto;
+    font-size: 12px;
+    color: #999;
+}
+
+/* 右侧区域 */
+.mall-right-area {
+    flex: 1;
+}
+
+/* 工具栏 */
+.mall-toolbar {
+    background: white;
+    border-radius: 16px;
+    padding: 12px 20px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    border: 1px solid var(--border-color);
+}
+.search-area {
+    flex: 2;
+    display: flex;
+    align-items: center;
+    background: #f5f7fa;
+    border-radius: 40px;
+    padding: 8px 16px;
+    min-width: 200px;
+}
+.search-area i {
+    color: #999;
+}
+.search-area input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 6px 12px;
+    font-size: 14px;
+    outline: none;
+}
+.toolbar-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+.sort-area {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+}
+.sort-area select {
+    padding: 6px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    background: white;
+    font-size: 13px;
+}
+.filter-icon {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background: #f8fafc;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 13px;
+    position: relative;
+}
+.filter-icon:hover {
+    background: #e8f5e9;
+}
+.filter-badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    color: var(--danger);
+    font-size: 8px;
+}
+.view-toggle {
+    display: flex;
+    gap: 8px;
+}
+.view-icon {
+    font-size: 20px;
+    cursor: pointer;
+    color: #ccc;
+    transition: 0.2s;
+}
+.view-icon.active {
+    color: var(--primary-green);
+}
+.recommend-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    background: #f0fdf4;
+    padding: 4px 12px;
+    border-radius: 30px;
+}
+
+/* 开关 */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 40px;
+    height: 20px;
+}
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: 0.3s;
+    border-radius: 20px;
+}
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 16px;
+    width: 16px;
+    left: 2px;
+    bottom: 2px;
+    background-color: white;
+    transition: 0.3s;
+    border-radius: 50%;
+}
+input:checked + .slider {
+    background-color: var(--primary-green);
+}
+input:checked + .slider:before {
+    transform: translateX(20px);
+}
+
+/* 商品视图 */
+.goods-grid-view {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+.goods-list-view {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+.goods-list-view .goods-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+.goods-list-view .goods-img {
+    width: 120px;
+    height: 120px;
+    flex-shrink: 0;
+}
+.goods-list-view .goods-info {
+    flex: 1;
+}
+.goods-card {
+    background: white;
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+    transition: 0.2s;
+    cursor: pointer;
+    position: relative;
+}
+.goods-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+.recommend-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: var(--primary-green);
+    color: white;
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    z-index: 1;
+}
+.goods-img {
+    height: 180px;
+    background: linear-gradient(135deg, #e8f5e9, #c8e6d9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 56px;
+}
+.goods-info {
+    padding: 16px;
+}
+.goods-title {
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+.goods-desc {
+    font-size: 12px;
+    color: #888;
+    margin-bottom: 8px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.goods-price {
+    color: var(--danger);
+    font-weight: bold;
+    font-size: 18px;
+}
+.goods-origin {
+    font-size: 12px;
+    color: #bbb;
+    text-decoration: line-through;
+    margin-left: 8px;
+}
+.green-tag {
+    display: inline-block;
+    background: #e8f5e9;
+    color: var(--primary-green);
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    margin-top: 8px;
+}
+.load-more {
+    text-align: center;
+    padding: 20px;
+    color: var(--primary-green);
+    cursor: pointer;
+    font-size: 14px;
+}
+.recommend-tip {
+    background: #e8f5e9;
+    border-radius: 12px;
+    padding: 10px 16px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    color: #2e7d32;
+}
+.recommend-tip button {
+    margin-left: auto;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+/* 筛选抽屉 */
+.filter-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 2000;
+    display: flex;
+    justify-content: flex-end;
+}
+.filter-drawer-content {
+    width: 380px;
+    max-width: 85%;
+    height: 100%;
+    background: white;
+    display: flex;
+    flex-direction: column;
+    animation: slideIn 0.3s ease;
+}
+@keyframes slideIn {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+}
+.filter-drawer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid var(--border-color);
+    font-weight: bold;
+    font-size: 18px;
+}
+.filter-drawer-header button {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+}
+.filter-drawer-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+}
+.filter-group {
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #f0f2f5;
+}
+.filter-group-title {
+    font-weight: 600;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+.filter-price-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+.filter-input {
+    flex: 1;
+    padding: 8px 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 13px;
+}
+.filter-price-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.filter-price-btn {
+    padding: 6px 12px;
+    background: #f8fafc;
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    font-size: 12px;
+    cursor: pointer;
+}
+.filter-checkbox-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.filter-checkbox-group label, .filter-radio-group label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    cursor: pointer;
+}
+.filter-checkbox-single {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    cursor: pointer;
+}
+.filter-drawer-footer {
+    display: flex;
+    gap: 12px;
+    padding: 16px 20px;
+    border-top: 1px solid var(--border-color);
+}
+.filter-reset-btn {
+    flex: 1;
+    padding: 12px;
+    background: #f8fafc;
+    border: 1px solid var(--border-color);
+    border-radius: 30px;
+    cursor: pointer;
+}
+.filter-confirm-btn {
+    flex: 1;
+    padding: 12px;
+    background: var(--primary-green);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+}
+
+/* 响应式 */
+@media (max-width: 1000px) {
+    .goods-grid-view {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+@media (max-width: 700px) {
+    .mall-category-sidebar {
+        display: none;
+    }
+}
+</style>
+
+<script>
+// ========== 商品数据 ==========
+let allGoods = [
+    { id: 1, name: "可降解餐具套装", category: "daily", price: 89.9, originPrice: 129, img: "🍽️", desc: "天然麦秆纤维，可降解环保", green: true, sales: 1234, shipFrom: "上海", shipDays: 1, isNew: true },
+    { id: 2, name: "不锈钢环保水杯", category: "daily", price: 59, originPrice: 99, img: "🥤", desc: "304不锈钢，保温保冷", green: true, sales: 892, shipFrom: "浙江", shipDays: 1, isNew: false },
+    { id: 3, name: "太阳能充电宝", category: "digital", price: 129, originPrice: 199, img: "🔋", desc: "20000mAh，太阳能充电", green: true, sales: 567, shipFrom: "广东", shipDays: 2, isNew: true },
+    { id: 4, name: "LED节能灯泡", category: "digital", price: 15.9, originPrice: 29.9, img: "💡", desc: "10W节能省电，寿命5万小时", green: true, sales: 3456, shipFrom: "广东", shipDays: 1, isNew: false },
+    { id: 5, name: "有机棉购物袋", category: "daily", price: 25, originPrice: 45, img: "🛍️", desc: "可重复使用，可降解", green: true, sales: 2100, shipFrom: "江苏", shipDays: 1, isNew: false },
+    { id: 6, name: "节水淋浴喷头", category: "home", price: 78, originPrice: 128, img: "🚿", desc: "节水30%，增压设计", green: true, sales: 432, shipFrom: "浙江", shipDays: 2, isNew: false },
+    { id: 7, name: "便携净水壶", category: "outdoor", price: 129, originPrice: 199, img: "🚰", desc: "户外直饮，过滤细菌", green: true, sales: 321, shipFrom: "广东", shipDays: 2, isNew: true },
+    { id: 8, name: "可降解垃圾袋", category: "home", price: 29.9, originPrice: 49.9, img: "🗑️", desc: "60天自然降解", green: true, sales: 876, shipFrom: "上海", shipDays: 1, isNew: false },
+    { id: 9, name: "植物纤维餐盒", category: "daily", price: 45, originPrice: 79, img: "🍱", desc: "环保外卖盒，可微波", green: true, sales: 543, shipFrom: "江苏", shipDays: 1, isNew: false },
+    { id: 10, name: "太阳能露营灯", category: "outdoor", price: 89, originPrice: 149, img: "🏮", desc: "太阳能充电，户外照明", green: true, sales: 234, shipFrom: "广东", shipDays: 2, isNew: true },
+    { id: 11, name: "再生纸笔记本", category: "office", price: 19.9, originPrice: 39, img: "📓", desc: "100%再生纸制作", green: true, sales: 1567, shipFrom: "北京", shipDays: 2, isNew: false },
+    { id: 12, name: "环保笔套装", category: "office", price: 35, originPrice: 59, img: "✒️", desc: "可替换笔芯，塑料减量", green: true, sales: 987, shipFrom: "浙江", shipDays: 1, isNew: false }
+];
+
+let currentCategory = "all";
+let currentView = "grid";
+let currentPage = 1;
+const pageSize = 6;
+let recommendEnabled = false;
+let userViewHistory = [];
+
+// 筛选状态
+let filterState = {
+    minPrice: null,
+    maxPrice: null,
+    shipFrom: [],
+    shipDays: "all",
+    greenOnly: false
+};
+
+// 获取筛选后的商品
+function getFilteredGoods() {
+    let filtered = [...allGoods];
+    if (currentCategory !== "all") filtered = filtered.filter(g => g.category === currentCategory);
+    let keyword = document.getElementById('mallSearchInput')?.value.trim().toLowerCase() || '';
+    if (keyword) filtered = filtered.filter(g => g.name.toLowerCase().includes(keyword) || g.desc.toLowerCase().includes(keyword));
+    if (filterState.minPrice) filtered = filtered.filter(g => g.price >= filterState.minPrice);
+    if (filterState.maxPrice) filtered = filtered.filter(g => g.price <= filterState.maxPrice);
+    if (filterState.shipFrom.length > 0) filtered = filtered.filter(g => filterState.shipFrom.includes(g.shipFrom));
+    if (filterState.shipDays !== "all") filtered = filtered.filter(g => g.shipDays <= parseInt(filterState.shipDays));
+    if (filterState.greenOnly) filtered = filtered.filter(g => g.green);
+    let sortBy = document.getElementById('sortSelect')?.value;
+    if (sortBy === 'price_asc') filtered.sort((a, b) => a.price - b.price);
+    else if (sortBy === 'price_desc') filtered.sort((a, b) => b.price - a.price);
+    else if (sortBy === 'sales_desc') filtered.sort((a, b) => b.sales - a.sales);
+    else if (sortBy === 'newest') filtered.sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0));
+    return filtered;
+}
+
+// 更新筛选徽章
+function updateFilterBadge() {
+    let hasFilter = filterState.minPrice || filterState.maxPrice || filterState.shipFrom.length > 0 || filterState.shipDays !== "all" || filterState.greenOnly;
+    document.getElementById('filterBadge').style.display = hasFilter ? 'inline-block' : 'none';
+}
+
+// 渲染商品
+function renderGoods() {
+    let filtered = getFilteredGoods();
+    let recommendList = (recommendEnabled && currentCategory === "all" && !document.getElementById('mallSearchInput')?.value) ? getRecommendGoods() : [];
+    let displayGoods = [...filtered];
+    if (recommendList.length > 0 && currentPage === 1) displayGoods = [...recommendList, ...displayGoods];
+    let start = (currentPage - 1) * pageSize;
+    let pageGoods = displayGoods.slice(start, start + pageSize);
+    let container = document.getElementById('goodsContainer');
+    if (pageGoods.length === 0) {
+        container.innerHTML = '<div style="text-align:center; padding:60px; color:#888;">暂无商品</div>';
+        document.getElementById('loadMoreBtn').style.display = 'none';
+    } else {
+        container.className = currentView === 'grid' ? 'goods-grid-view' : 'goods-list-view';
+        container.innerHTML = pageGoods.map(g => `
+            <div class="goods-card" onclick="showGoodsDetail(${g.id})">
+                ${recommendList.includes(g) ? '<div class="recommend-badge"><i class="fas fa-star"></i> 智能推荐</div>' : ''}
+                <div class="goods-img">${g.img}</div>
+                <div class="goods-info">
+                    <div class="goods-title">${g.name}</div>
+                    <div class="goods-desc">${g.desc}</div>
+                    <div class="goods-price">¥${g.price} <span class="goods-origin">¥${g.originPrice}</span></div>
+                    <div class="green-tag"><i class="fas fa-leaf"></i> 绿色认证</div>
+                    <div style="font-size:11px; color:#999; margin-top:6px;">📦 ${g.shipFrom} | 发货: ${g.shipDays}天内</div>
+                </div>
+            </div>
+        `).join('');
+        document.getElementById('loadMoreBtn').style.display = displayGoods.length > start + pageSize ? 'flex' : 'none';
+    }
+}
+
+function loadMoreGoods() { currentPage++; renderGoods(); }
+function filterByCategory(category) { currentCategory = category; currentPage = 1; updateCategoryActive(); renderGoods(); }
+function updateCategoryActive() { document.querySelectorAll('.category-item').forEach(item => { if (item.dataset.category === currentCategory) item.classList.add('active'); else item.classList.remove('active'); }); }
+function searchGoods() { currentPage = 1; renderGoods(); }
+function applyFilters() { currentPage = 1; renderGoods(); updateFilterBadge(); }
+
+// 筛选抽屉相关
+function openFilterDrawer() {
+    // 同步当前筛选值到抽屉
+    document.getElementById('drawerMinPrice').value = filterState.minPrice || '';
+    document.getElementById('drawerMaxPrice').value = filterState.maxPrice || '';
+    document.querySelectorAll('#drawerShipFrom input').forEach(cb => {
+        cb.checked = filterState.shipFrom.includes(cb.value);
+    });
+    document.querySelectorAll('#drawerShipTime input').forEach(radio => {
+        if (radio.value === filterState.shipDays) radio.checked = true;
+    });
+    document.getElementById('drawerGreenOnly').checked = filterState.greenOnly;
+    document.getElementById('filterDrawer').style.display = 'flex';
+}
+function closeFilterDrawer() { document.getElementById('filterDrawer').style.display = 'none'; }
+function setDrawerPrice(min, max) { document.getElementById('drawerMinPrice').value = min; document.getElementById('drawerMaxPrice').value = max; }
+function resetDrawerFilters() {
+    document.getElementById('drawerMinPrice').value = '';
+    document.getElementById('drawerMaxPrice').value = '';
+    document.querySelectorAll('#drawerShipFrom input').forEach(cb => cb.checked = false);
+    document.querySelectorAll('#drawerShipTime input').forEach(radio => { if (radio.value === 'all') radio.checked = true; });
+    document.getElementById('drawerGreenOnly').checked = false;
+}
+function confirmFilters() {
+    filterState.minPrice = parseFloat(document.getElementById('drawerMinPrice').value) || null;
+    filterState.maxPrice = parseFloat(document.getElementById('drawerMaxPrice').value) || null;
+    filterState.shipFrom = Array.from(document.querySelectorAll('#drawerShipFrom input:checked')).map(cb => cb.value);
+    let selectedRadio = document.querySelector('#drawerShipTime input:checked');
+    filterState.shipDays = selectedRadio ? selectedRadio.value : "all";
+    filterState.greenOnly = document.getElementById('drawerGreenOnly').checked;
+    closeFilterDrawer();
+    applyFilters();
+}
+
+function switchView(view) { currentView = view; document.querySelectorAll('.view-icon').forEach(icon => { if (icon.dataset.view === view) icon.classList.add('active'); else icon.classList.remove('active'); }); renderGoods(); }
+function toggleRecommend() { recommendEnabled = document.getElementById('recommendToggle').checked; document.getElementById('recommendTip').style.display = recommendEnabled ? 'flex' : 'none'; if (recommendEnabled && userViewHistory.length === 0) alert('智能推荐已开启！浏览商品后，系统将为您推荐相似商品。'); renderGoods(); }
+function closeRecommendTip() { document.getElementById('recommendTip').style.display = 'none'; }
+function getRecommendGoods() { if (!recommendEnabled || userViewHistory.length === 0) return []; let categoryPreference = {}; userViewHistory.forEach(id => { let goods = allGoods.find(g => g.id === id); if (goods) categoryPreference[goods.category] = (categoryPreference[goods.category] || 0) + 1; }); let topCategory = Object.keys(categoryPreference).reduce((a, b) => categoryPreference[a] > categoryPreference[b] ? a : b, Object.keys(categoryPreference)[0]); return allGoods.filter(g => g.category === topCategory && !userViewHistory.includes(g.id)).slice(0, 3); }
+function showGoodsDetail(id) { let goods = allGoods.find(g => g.id === id); if (!goods) return; if (!userViewHistory.includes(id)) { userViewHistory.push(id); if (userViewHistory.length > 10) userViewHistory.shift(); if (recommendEnabled) renderGoods(); } document.getElementById('detailTitle').innerHTML = goods.name; document.getElementById('detailContent').innerHTML = `<div style="text-align:center; padding:20px; background:#f8fafc; border-radius:16px; margin-bottom:16px;"><div style="font-size:72px;">${goods.img}</div></div><div><strong>价格：</strong> <span style="color:var(--danger); font-size:24px; font-weight:bold;">¥${goods.price}</span> <span style="text-decoration:line-through; color:#bbb;">¥${goods.originPrice}</span></div><div style="margin-top:12px;"><strong>商品描述：</strong> ${goods.desc}</div><div style="margin-top:8px;"><strong>📦 发货地：</strong> ${goods.shipFrom} | 发货时间：${goods.shipDays}天内</div><div style="margin-top:8px;"><strong>📊 销量：</strong> ${goods.sales}+件</div><div style="margin-top:12px; background:#e8f5e9; padding:12px; border-radius:12px;"><i class="fas fa-leaf" style="color:var(--primary-green);"></i> 本商品已通过绿色产品认证，购买可获得双倍碳积分！</div>`; let addBtn = document.getElementById('detailAddCartBtn'); addBtn.onclick = () => { addToCart(goods.id); closeModal('goodsDetailModal'); }; openModal('goodsDetailModal'); }
+
+function openModal(id) { document.getElementById(id).style.display = 'flex'; }
+function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+function initMall() { updateCategoryCounts(); renderGoods(); let saved = localStorage.getItem('recommendEnabled'); if (saved === 'true') { recommendEnabled = true; document.getElementById('recommendToggle').checked = true; document.getElementById('recommendTip').style.display = 'flex'; } let history = localStorage.getItem('userViewHistory'); if (history) userViewHistory = JSON.parse(history); }
+function updateCategoryCounts() { let counts = { all: allGoods.length, daily: 0, digital: 0, home: 0, outdoor: 0, office: 0 }; allGoods.forEach(g => { if (counts[g.category] !== undefined) counts[g.category]++; }); document.getElementById('allCount').innerText = counts.all; document.getElementById('dailyCount').innerText = counts.daily; document.getElementById('digitalCount').innerText = counts.digital; document.getElementById('homeCount').innerText = counts.home; document.getElementById('outdoorCount').innerText = counts.outdoor; document.getElementById('officeCount').innerText = counts.office; }
+window.addEventListener('beforeunload', () => { localStorage.setItem('userViewHistory', JSON.stringify(userViewHistory)); localStorage.setItem('recommendEnabled', recommendEnabled); });
+initMall();
+</script>
+
+        <!-- ========== 碳积分页面 ========== -->
+      <!-- 替换原来的 #pointsPage 内容（纯结构，不包含冲突JS） -->
+<div id="pointsPage" style="display: none;">
+    <!-- 积分余额卡片 -->
+    <div class="points-card" style="background: linear-gradient(135deg, #29a672, #1f8a5c); border-radius: 20px; padding: 24px; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; color: white;">
+        <div>
+            <div style="font-size: 14px; opacity: 0.9;">我的碳积分</div>
+            <div class="points-value" id="pointsValue2" style="font-size: 36px; font-weight: bold;">1,280</div>
+            <div style="font-size: 12px; opacity: 0.8;">≈ 可兑换 128元 绿能商品</div>
+        </div>
+        <div><i class="fas fa-coins" style="font-size: 56px; opacity: 0.8;"></i></div>
+    </div>
+
+    <!-- 赚取积分 -->
+    <div class="card">
+        <div class="card-title" style="display: flex; justify-content: space-between;">
+            <span><i class="fas fa-plus-circle" style="color: #29a672;"></i> 赚取积分</span>
+            <a href="#" style="font-size: 12px; color: #29a672;" onclick="showPointsAllTasks()">更多任务 →</a>
+        </div>
+        <div id="pointsTaskList" style="margin-top: 8px;"></div>
+    </div>
+
+    <!-- 积分兑换 -->
+    <div class="card">
+        <div class="card-title" style="display: flex; justify-content: space-between;">
+            <span><i class="fas fa-gift" style="color: #f39c12;"></i> 积分兑换</span>
+            <a href="#" style="font-size: 12px; color: #29a672;" onclick="showPointsAllExchange()">更多商品 →</a>
+        </div>
+        <div id="pointsExchangeList"></div>
+    </div>
+
+    <!-- 政策补贴 -->
+    <div class="card">
+        <div class="card-title" style="display: flex; justify-content: space-between;">
+            <span><i class="fas fa-file-invoice-dollar" style="color: #3498db;"></i> 政策补贴</span>
+            <a href="#" style="font-size: 12px; color: #29a672;" onclick="showPointsAllPolicies()">更多政策 →</a>
+        </div>
+        <div id="pointsPolicyList" style="margin-top: 8px;"></div>
+    </div>
+
+    <!-- 积分记录 -->
+    <div class="card">
+        <div class="card-title" style="display: flex; justify-content: space-between;">
+            <span><i class="fas fa-history"></i> 积分记录</span>
+            <a href="#" style="font-size: 12px; color: #29a672;" onclick="showPointsAllRecords()">全部 →</a>
+        </div>
+        <div id="pointsRecordList"></div>
+    </div>
+</div>
+
+<script>
+// ========== 绿色积分板块独立脚本（所有函数名前加 points 避免冲突） ==========
+(function() {
+    let pointsUserPoints = 1280;
+
+    let pointsTasksData = [
+        { id: 1, name: "每日签到", desc: "每日签到获取积分", reward: 10, completed: false },
+        { id: 2, name: "环保知识问答", desc: "答对5道环保知识题", reward: 30, completed: false },
+        { id: 3, name: "环境监督举报", desc: "上传违规证据", reward: 50, completed: false },
+        { id: 4, name: "分享环保经验", desc: "分享环保小技巧", reward: 20, completed: false }
+    ];
+
+    let pointsExchangeItems = [
+        { name: "绿能服务优惠券", points: 100, desc: "满100减10元", icon: "🎫" },
+        { name: "环保帆布袋", points: 200, desc: "可重复使用", icon: "🛍️" },
+        { name: "绿植盆栽", points: 300, desc: "净化空气", icon: "🌵" },
+        { name: "太阳能小夜灯", points: 500, desc: "清洁能源", icon: "💡" }
+    ];
+
+    let pointsPoliciesData = [
+        { id: 1, title: "绿色工厂专项补贴", desc: "符合条件企业最高可获200万元补贴", date: "2026-05-31截止", icon: "🏭" },
+        { id: 2, title: "新能源汽车购置补贴", desc: "个人购买新能源车享万元补贴", date: "2026-12-31截止", icon: "🚗" },
+        { id: 3, title: "节能家电以旧换新", desc: "购买一级能效家电享补贴", date: "2026-06-30截止", icon: "📺" }
+    ];
+
+    let pointsRecords = [
+        { id: 1, title: "每日签到", time: "2026-04-16 09:30", points: 10, type: "income" },
+        { id: 2, title: "环保知识问答", time: "2026-04-15 14:20", points: 30, type: "income" },
+        { id: 3, title: "兑换环保帆布袋", time: "2026-04-14 10:15", points: -200, type: "expense" },
+        { id: 4, title: "环境监督举报", time: "2026-04-13 16:45", points: 50, type: "income" }
+    ];
+
+    function updatePointsDisplay() {
+        let el = document.getElementById('pointsValue2');
+        if (el) el.innerText = pointsUserPoints;
+    }
+
+    function renderPointsTasks() {
+        let container = document.getElementById('pointsTaskList');
+        if (!container) return;
+        container.innerHTML = pointsTasksData.map(task => `
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #f0f2f5;">
+                <div style="flex: 1;">
+                    <div style="font-weight: 600;">${task.name}</div>
+                    <div style="font-size: 12px; color: #888;">${task.desc}</div>
+                </div>
+                <div style="color: #29a672; font-weight: bold; margin-right: 16px;">+${task.reward}积分</div>
+                <button class="task-btn-${task.id}" onclick="pointsCompleteTask(${task.id})" style="background: #f0fdf4; border: 1px solid #29a672; color: #29a672; padding: 6px 16px; border-radius: 30px; font-size: 12px; cursor: pointer;">去完成</button>
+            </div>
+        `).join('');
+    }
+
+    window.pointsCompleteTask = function(taskId) {
+        let task = pointsTasksData.find(t => t.id === taskId);
+        if (!task || task.completed) return;
+        
+        if (taskId === 1) {
+            let today = new Date().toISOString().slice(0,10);
+            let lastSign = localStorage.getItem('lastSignDate');
+            if (lastSign === today) {
+                alert('今天已经签到了！');
+                return;
+            }
+            localStorage.setItem('lastSignDate', today);
+        }
+        
+        task.completed = true;
+        pointsUserPoints += task.reward;
+        updatePointsDisplay();
+        pointsRecords.unshift({
+            id: Date.now(),
+            title: task.name,
+            time: new Date().toLocaleString(),
+            points: task.reward,
+            type: "income"
+        });
+        renderPointsTasks();
+        renderPointsRecords();
+        alert(`✅ 完成${task.name}！获得${task.reward}积分`);
+        
+        // 更新按钮样式
+        let btn = document.querySelector(`.task-btn-${taskId}`);
+        if (btn) {
+            btn.style.background = '#f0f2f5';
+            btn.style.borderColor = '#ccc';
+            btn.style.color = '#999';
+            btn.innerText = '已完成';
+            btn.disabled = true;
+        }
+    };
+
+    function renderPointsExchange() {
+        let container = document.getElementById('pointsExchangeList');
+        if (!container) return;
+        container.innerHTML = pointsExchangeItems.map(item => `
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #f0f2f5;">
+                <div>
+                    <div style="font-weight: 600;">${item.name}</div>
+                    <div style="font-size: 12px; color: #888;">${item.desc}</div>
+                </div>
+                <div style="color: #f39c12; font-weight: bold; margin-right: 16px;">${item.points}积分</div>
+                <button onclick="pointsExchangeItem('${item.name}', ${item.points})" style="background: ${pointsUserPoints >= item.points ? '#29a672' : '#ccc'}; color: white; border: none; padding: 6px 16px; border-radius: 30px; font-size: 12px; cursor: pointer;">兑换</button>
+            </div>
+        `).join('');
+    }
+
+    window.pointsExchangeItem = function(name, points) {
+        if (pointsUserPoints < points) {
+            alert('积分不足，快去完成任务赚积分吧！');
+            return;
+        }
+        if (confirm(`确认兑换 ${name} 吗？需要 ${points} 积分`)) {
+            pointsUserPoints -= points;
+            updatePointsDisplay();
+            pointsRecords.unshift({
+                id: Date.now(),
+                title: `兑换${name}`,
+                time: new Date().toLocaleString(),
+                points: -points,
+                type: "expense"
+            });
+            renderPointsExchange();
+            renderPointsRecords();
+            alert(`兑换成功！获得${name}`);
+        }
+    };
+
+    function renderPointsPolicies() {
+        let container = document.getElementById('pointsPolicyList');
+        if (!container) return;
+        container.innerHTML = pointsPoliciesData.map(policy => `
+            <div style="display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid #f0f2f5; cursor: pointer;" onclick="pointsViewPolicy(${policy.id})">
+                <div style="width: 44px; height: 44px; background: #e8f5e9; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px;">${policy.icon}</div>
+                <div style="flex: 1;">
+                    <div style="font-weight: 600; font-size: 14px;">${policy.title}</div>
+                    <div style="font-size: 12px; color: #888;">${policy.desc}</div>
+                    <div style="font-size: 11px; color: #bbb;">⏰ ${policy.date}</div>
+                </div>
+                <i class="fas fa-chevron-right" style="color: #ccc;"></i>
+            </div>
+        `).join('');
+    }
+
+    window.pointsViewPolicy = function(id) {
+        let policy = pointsPoliciesData.find(p => p.id === id);
+        alert(`${policy.title}\n\n${policy.desc}\n\n截止日期：${policy.date}`);
+    };
+
+    function renderPointsRecords() {
+        let container = document.getElementById('pointsRecordList');
+        if (!container) return;
+        let displayRecords = pointsRecords.slice(0, 5);
+        container.innerHTML = displayRecords.map(record => `
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #f0f2f5;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 32px; height: 32px; background: #f0fdf4; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas ${record.type === 'income' ? 'fa-arrow-down' : 'fa-arrow-up'}" style="color: ${record.type === 'income' ? '#29a672' : '#e74c3c'};"></i>
+                    </div>
+                    <div>
+                        <div style="font-weight: 500; font-size: 14px;">${record.title}</div>
+                        <div style="font-size: 11px; color: #888;">${record.time}</div>
+                    </div>
+                </div>
+                <div style="font-weight: bold; color: ${record.type === 'income' ? '#29a672' : '#e74c3c'};">${record.points > 0 ? '+' : ''}${record.points}</div>
+            </div>
+        `).join('');
+    }
+
+    // 弹窗函数
+    function showPointsModal(title, content) {
+        let modal = document.getElementById('pointsModal');
+        if (!modal) {
+            modal = document.createElement('div');
+            modal.id = 'pointsModal';
+            modal.className = 'modal';
+            modal.innerHTML = `
+                <div class="modal-content" style="width:450px; max-width:90%; max-height:80%; overflow:auto; border-radius:24px; background:white;">
+                    <div style="display:flex; justify-content:space-between; padding:16px; border-bottom:1px solid #eee;">
+                        <h3 id="pointsModalTitle">标题</h3>
+                        <span onclick="pointsCloseModal()" style="cursor:pointer; font-size:24px;">&times;</span>
+                    </div>
+                    <div id="pointsModalBody" style="padding:16px;"></div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+        document.getElementById('pointsModalTitle').innerText = title;
+        document.getElementById('pointsModalBody').innerHTML = content;
+        modal.style.display = 'flex';
+    }
+
+    window.pointsCloseModal = function() {
+        let modal = document.getElementById('pointsModal');
+        if (modal) modal.style.display = 'none';
+    };
+
+    window.showPointsAllTasks = function() {
+        let content = '<div style="max-height:400px; overflow-y:auto;">';
+        pointsTasksData.forEach(task => {
+            content += `<div style="display:flex; justify-content:space-between; align-items:center; padding:12px 0; border-bottom:1px solid #eee;">
+                <div><strong>${task.name}</strong><div style="font-size:12px; color:#888;">${task.desc}</div></div>
+                <div><span style="color:#29a672;">+${task.reward}积分</span></div>
+            </div>`;
+        });
+        content += '</div>';
+        showPointsModal('全部任务', content);
+    };
+
+    window.showPointsAllExchange = function() {
+        let content = '<div style="max-height:400px; overflow-y:auto;">';
+        pointsExchangeItems.forEach(item => {
+            content += `<div style="display:flex; justify-content:space-between; align-items:center; padding:12px 0; border-bottom:1px solid #eee;">
+                <div><span style="font-size:24px; margin-right:12px;">${item.icon}</span><strong>${item.name}</strong><div style="font-size:12px; color:#888;">${item.desc}</div></div>
+                <div><span style="color:#f39c12;">${item.points}积分</span></div>
+            </div>`;
+        });
+        content += '</div>';
+        showPointsModal('积分商城', content);
+    };
+
+    window.showPointsAllPolicies = function() {
+        let content = '<div style="max-height:400px; overflow-y:auto;">';
+        pointsPoliciesData.forEach(policy => {
+            content += `<div style="padding:12px 0; border-bottom:1px solid #eee; cursor:pointer;" onclick="pointsViewPolicy(${policy.id})">
+                <div><strong>${policy.title}</strong></div>
+                <div style="font-size:12px; color:#888;">${policy.desc}</div>
+                <div style="font-size:11px; color:#bbb;">⏰ ${policy.date}</div>
+            </div>`;
+        });
+        content += '</div>';
+        showPointsModal('政策补贴', content);
+    };
+
+    window.showPointsAllRecords = function() {
+        let content = '<div style="max-height:400px; overflow-y:auto;">';
+        pointsRecords.forEach(record => {
+            content += `<div style="display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid #eee;">
+                <div><strong>${record.title}</strong><div style="font-size:11px; color:#888;">${record.time}</div></div>
+                <div style="color:${record.type === 'income' ? '#29a672' : '#e74c3c'};">${record.points > 0 ? '+' : ''}${record.points}</div>
+            </div>`;
+        });
+        content += '</div>';
+        showPointsModal('积分记录', content);
+    };
+
+    // 检查每日签到
+    function checkDailySign() {
+        let today = new Date().toISOString().slice(0,10);
+        let lastSign = localStorage.getItem('lastSignDate');
+        if (lastSign === today) {
+            let signTask = pointsTasksData.find(t => t.id === 1);
+            if (signTask) {
+                signTask.completed = true;
+                let btn = document.querySelector('.task-btn-1');
+                if (btn) {
+                    btn.style.background = '#f0f2f5';
+                    btn.style.borderColor = '#ccc';
+                    btn.style.color = '#999';
+                    btn.innerText = '已完成';
+                    btn.disabled = true;
+                }
+            }
+        }
+    }
+
+    // 初始化
+    function initPoints() {
+        updatePointsDisplay();
+        renderPointsTasks();
+        renderPointsExchange();
+        renderPointsPolicies();
+        renderPointsRecords();
+        checkDailySign();
+    }
+
+    initPoints();
+})();
+</script>
+
+        <!-- ========== 我的页面 ========== -->
+       <!-- ========== 我的板块 ========== -->
+<div id="profilePage" class="page-content">
+    <!-- 用户信息卡片 -->
+    <div class="user-info-card">
+        <div class="user-avatar-large">
+            <i class="fas fa-user"></i>
+        </div>
+        <div class="user-info-detail">
+            <div class="user-name">绿色先锋 <span class="user-level">环保卫士</span></div>
+            <div class="user-phone">138****1234</div>
+        </div>
+        <div class="user-settings" onclick="window.location.href='gzd-profile_setting.html'">
+            <i class="fas fa-cog"></i>
+        </div>
+    </div>
+
+    <!-- 数据统计卡片 -->
+    <div class="stats-card">
+        <div class="stat-item" onclick="showPointsPage()">
+            <div class="stat-value" id="profilePoints">1,280</div>
+            <div class="stat-label">碳积分</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item" onclick="showCouponPage()">
+            <div class="stat-value">3</div>
+            <div class="stat-label">优惠券</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item" onclick="showContributionPage()">
+            <div class="stat-value">15</div>
+            <div class="stat-label">贡献次数</div>
+        </div>
+    </div>
+
+    <!-- 我的订单 -->
+    <div class="section-card">
+        <div class="section-header">
+            <span class="section-title">我的订单</span>
+            <span class="section-more" onclick="window.location.href='gzd-profile-all_orders.html'">全部 <i class="fas fa-chevron-right"></i></span>
+        </div>
+        <div class="order-tabs">
+            <div class="order-tab" onclick="showOrdersByStatus('pending_payment')">
+                <i class="fas fa-clock"></i>
+                <span>待付款</span>
+                <span class="order-badge" id="pendingPaymentCount">0</span>
+            </div>
+            <div class="order-tab" onclick="showOrdersByStatus('pending_delivery')">
+                <i class="fas fa-truck"></i>
+                <span>待发货</span>
+                <span class="order-badge" id="pendingDeliveryCount">0</span>
+            </div>
+            <div class="order-tab" onclick="showOrdersByStatus('pending_receive')">
+                <i class="fas fa-box-open"></i>
+                <span>待收货</span>
+                <span class="order-badge" id="pendingReceiveCount">0</span>
+            </div>
+            <div class="order-tab" onclick="showOrdersByStatus('pending_review')">
+                <i class="fas fa-star"></i>
+                <span>待评价</span>
+                <span class="order-badge" id="pendingReviewCount">0</span>
+            </div>
+            <div class="order-tab" onclick="showOrdersByStatus('after_sale')">
+                <i class="fas fa-exchange-alt"></i>
+                <span>退款/售后</span>
+                <span class="order-badge" id="afterSaleCount">0</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 功能菜单 -->
+    <div class="section-card">
+        <div class="menu-item" onclick="showAddressList()">
+            <div class="menu-left">
+                <i class="fas fa-map-marker-alt" style="color: #29a672;"></i>
+                <span>收货地址</span>
+            </div>
+            <i class="fas fa-chevron-right"></i>
+        </div>
+        <div class="menu-item" onclick="window.location.href='gzd-profile_express.html'">
+            <div class="menu-left">
+                <i class="fas fa-box" style="color: #3498db;"></i>
+                <span>我的快递</span>
+            </div>
+            <i class="fas fa-chevron-right"></i>
+        </div>
+        <div class="menu-item" onclick="window.location.href='gzd-profile_collection.html'">
+            <div class="menu-left">
+                <i class="fas fa-heart" style="color: #e74c3c;"></i>
+                <span>我的收藏</span>
+            </div>
+            <i class="fas fa-chevron-right"></i>
+        </div>
+        <div class="menu-item" onclick="gzd-profile_follow_shops.html">
+            <div class="menu-left">
+                <i class="fas fa-store" style="color: #f39c12;"></i>
+                <span>关注店铺</span>
+            </div>
+            <i class="fas fa-chevron-right"></i>
+        </div>
+        <div class="menu-item" onclick="window.location.href='gzd-profile_history.html'">
+            <div class="menu-left">
+                <i class="fas fa-history" style="color: #9b59b6;"></i>
+                <span>浏览记录</span>
+            </div>
+            <i class="fas fa-chevron-right"></i>
+        </div>
+        <div class="menu-item" onclick="window.location.href='gzd-message.html'">
+            <div class="menu-left">
+                <i class="fas fa-comment-dots" style="color: #1abc9c;"></i>
+                <span>客服消息</span>
+            </div>
+            <i class="fas fa-chevron-right"></i>
+        </div>
+    </div>
+
+    <!-- 其他功能 -->
+    <div class="section-card">
+        <div class="menu-item" onclick="showHelpCenter()">
+            <div class="menu-left">
+                <i class="fas fa-question-circle"></i>
+                <span>帮助中心</span>
+            </div>
+            <i class="fas fa-chevron-right"></i>
+        </div>
+        <div class="menu-item" onclick="showAboutUs()">
+            <div class="menu-left">
+                <i class="fas fa-info-circle"></i>
+                <span>关于我们</span>
+            </div>
+            <i class="fas fa-chevron-right"></i>
+        </div>
+        <div class="menu-item" onclick="logout()">
+            <div class="menu-left">
+                <i class="fas fa-sign-out-alt" style="color: #e74c3c;"></i>
+                <span style="color: #e74c3c;">退出登录</span>
+            </div>
+            <i class="fas fa-chevron-right" style="color: #e74c3c;"></i>
+        </div>
+    </div>
+</div>
+
+<style>
+/* 我的板块样式 */
+.user-info-card {
+    background: linear-gradient(135deg, #29a672, #1f8a5c);
+    border-radius: 20px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+    color: white;
+}
+
+.user-avatar-large {
+    width: 60px;
+    height: 60px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+}
+
+.user-info-detail {
+    flex: 1;
+}
+
+.user-name {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.user-level {
+    font-size: 11px;
+    background: rgba(255,255,255,0.2);
+    padding: 2px 8px;
+    border-radius: 20px;
+    margin-left: 8px;
+}
+
+.user-phone {
+    font-size: 13px;
+    opacity: 0.8;
+}
+
+.user-settings {
+    width: 36px;
+    height: 36px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+/* 统计卡片 */
+.stats-card {
+    background: white;
+    border-radius: 20px;
+    padding: 20px;
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 20px;
+    border: 1px solid var(--border-color);
+}
+
+.stat-item {
+    text-align: center;
+    cursor: pointer;
+    flex: 1;
+}
+
+.stat-value {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--text-dark);
+}
+
+.stat-label {
+    font-size: 12px;
+    color: #888;
+    margin-top: 4px;
+}
+
+.stat-divider {
+    width: 1px;
+    background: #eee;
+}
+
+/* 订单状态栏 */
+.order-tabs {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 16px;
+}
+
+.order-tab {
+    text-align: center;
+    cursor: pointer;
+    flex: 1;
+    position: relative;
+}
+
+.order-tab i {
+    font-size: 22px;
+    color: #888;
+    margin-bottom: 6px;
+    display: block;
+}
+
+.order-tab span {
+    font-size: 12px;
+    color: #666;
+}
+
+.order-badge {
+    position: absolute;
+    top: -8px;
+    right: 20px;
+    background: #e74c3c;
+    color: white;
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 50%;
+    min-width: 18px;
+}
+
+/* 功能菜单 */
+.section-card {
+    background: white;
+    border-radius: 20px;
+    margin-bottom: 16px;
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    border-bottom: 1px solid #f0f2f5;
+}
+
+.section-title {
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.section-more {
+    font-size: 12px;
+    color: #888;
+    cursor: pointer;
+}
+
+.menu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 20px;
+    border-bottom: 1px solid #f0f2f5;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.menu-item:last-child {
+    border-bottom: none;
+}
+
+.menu-item:hover {
+    background: #f8fafc;
+}
+
+.menu-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.menu-left i {
+    width: 22px;
+    font-size: 18px;
+}
+
+/* 地址列表弹窗 */
+.address-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    border-bottom: 1px solid #f0f2f5;
+}
+
+.address-default {
+    background: #e8f5e9;
+}
+
+.address-info {
+    flex: 1;
+}
+
+.address-name {
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.address-detail {
+    font-size: 13px;
+    color: #888;
+}
+
+.address-tag {
+    background: #29a672;
+    color: white;
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    margin-left: 8px;
+}
+</style>
+
+<script>
+// ========== 我的板块数据 ==========
+let userProfile = {
+    name: "绿色先锋",
+    phone: "138****1234",
+    points: 1280,
+    coupons: 3,
+    contributions: 15
+};
+
+// 订单数据
+let userOrders = [
+    { id: "ORD202604001", status: "pending_payment", amount: 89.9, date: "2026-04-15", items: [{ name: "可降解餐具套装", count: 1, price: 89.9 }] },
+    { id: "ORD202604002", status: "pending_delivery", amount: 129, date: "2026-04-14", items: [{ name: "太阳能充电宝", count: 1, price: 129 }] },
+    { id: "ORD202604003", status: "pending_receive", amount: 59, date: "2026-04-12", items: [{ name: "不锈钢环保水杯", count: 1, price: 59 }] },
+    { id: "ORD202604004", status: "pending_review", amount: 45, date: "2026-04-10", items: [{ name: "植物纤维餐盒", count: 1, price: 45 }] },
+    { id: "ORD202604005", status: "after_sale", amount: 78, date: "2026-04-08", items: [{ name: "节水淋浴喷头", count: 1, price: 78 }] }
+];
+
+// 地址数据
+let addressList = [
+    { id: 1, name: "张三", phone: "138****1234", address: "北京市朝阳区建国路88号SOHO现代城B座1203室", isDefault: true },
+    { id: 2, name: "张三", phone: "139****5678", address: "上海市浦东新区世纪大道100号环球金融中心58层", isDefault: false }
+];
+
+// 快递数据
+let expressList = [
+    { id: "SF10892345901", company: "顺丰速运", status: "派送中", time: "2026-04-15", goods: "可降解餐具套装" },
+    { id: "YT78451236902", company: "圆通速递", status: "已签收", time: "2026-04-14", goods: "太阳能充电宝" }
+];
+
+// 收藏商品
+let favorites = [
+    { id: 1, name: "可降解餐具套装", price: 89.9, img: "🍽️" },
+    { id: 2, name: "太阳能充电宝", price: 129, img: "🔋" }
+];
+
+// 关注店铺
+let followShops = [
+    { id: 1, name: "EcoPub官方旗舰店", logo: "🌿", fans: "12.3万" },
+    { id: 2, name: "绿源环保专营店", logo: "🍃", fans: "5.6万" }
+];
+
+// 浏览记录
+let browseHistory = [
+    { id: 3, name: "不锈钢环保水杯", price: 59, img: "🥤", time: "2026-04-15 14:30" },
+    { id: 5, name: "有机棉购物袋", price: 25, img: "🛍️", time: "2026-04-14 10:20" }
+];
+
+// 客服消息
+let customerMessages = [
+    { id: 1, shop: "EcoPub官方旗舰店", lastMsg: "您好，商品已发货，请注意查收", time: "10:30", unread: 0 },
+    { id: 2, shop: "绿源环保专营店", lastMsg: "请问您对商品满意吗？", time: "昨天", unread: 1 }
+];
+
+// 更新订单统计
+function updateOrderStats() {
+    document.getElementById('pendingPaymentCount').innerText = userOrders.filter(o => o.status === 'pending_payment').length;
+    document.getElementById('pendingDeliveryCount').innerText = userOrders.filter(o => o.status === 'pending_delivery').length;
+    document.getElementById('pendingReceiveCount').innerText = userOrders.filter(o => o.status === 'pending_receive').length;
+    document.getElementById('pendingReviewCount').innerText = userOrders.filter(o => o.status === 'pending_review').length;
+    document.getElementById('afterSaleCount').innerText = userOrders.filter(o => o.status === 'after_sale').length;
+}
+
+// 显示所有订单
+function showAllOrders() {
+    let content = '<div style="max-height:500px; overflow-y:auto;">';
+    userOrders.forEach(order => {
+        content += `<div style="padding:16px; border-bottom:1px solid #eee;">
+            <div style="display:flex; justify-content:space-between;">
+                <span>订单号: ${order.id}</span>
+                <span>${order.status === 'pending_payment' ? '待付款' : order.status === 'pending_delivery' ? '待发货' : order.status === 'pending_receive' ? '待收货' : order.status === 'pending_review' ? '待评价' : '退款/售后'}</span>
+            </div>
+            <div style="font-size:12px; color:#888;">${order.date}</div>
+            <div>金额: ¥${order.amount}</div>
+            <button class="btn-outline" style="margin-top:8px; padding:4px 12px;" onclick="alert('查看订单详情')">查看详情</button>
+        </div>`;
+    });
+    content += '</div>';
+    showModal('我的订单', content);
+}
+
+function showOrdersByStatus(status) {
+    let statusName = { pending_payment: '待付款', pending_delivery: '待发货', pending_receive: '待收货', pending_review: '待评价', after_sale: '退款/售后' };
+    let orders = userOrders.filter(o => o.status === status);
+    if (orders.length === 0) {
+        alert(`暂无${statusName[status]}订单`);
+        return;
+    }
+    showAllOrders();
+}
+
+// 地址管理
+function showAddressList() {
+    let content = '<div>';
+    addressList.forEach(addr => {
+        content += `<div class="address-item ${addr.isDefault ? 'address-default' : ''}">
+            <div class="address-info">
+                <div class="address-name">${addr.name} ${addr.phone} ${addr.isDefault ? '<span class="address-tag">默认</span>' : ''}</div>
+                <div class="address-detail">${addr.address}</div>
+            </div>
+            <div><button class="btn-outline" style="padding:4px 12px;" onclick="alert('编辑地址')">编辑</button></div>
+        </div>`;
+    });
+    content += '<button class="btn-primary" style="width:100%; margin-top:16px;" onclick="alert(\'新增地址\')">+ 新增地址</button></div>';
+    showModal('收货地址', content);
+}
+
+// 我的快递
+function showExpressList() {
+    let content = '<div>';
+    expressList.forEach(exp => {
+        content += `<div style="padding:16px; border-bottom:1px solid #eee;">
+            <div style="display:flex; justify-content:space-between;">
+                <span><strong>${exp.company}</strong></span>
+                <span>${exp.status}</span>
+            </div>
+            <div style="font-size:12px; color:#888;">单号: ${exp.id}</div>
+            <div style="font-size:13px; margin-top:6px;">商品: ${exp.goods}</div>
+            <div style="font-size:12px; color:#888;">时间: ${exp.time}</div>
+            <button class="btn-outline" style="margin-top:8px; padding:4px 12px;" onclick="alert('查看物流详情')">查看物流</button>
+        </div>`;
+    });
+    content += '</div>';
+    showModal('我的快递', content);
+}
+
+// 我的收藏
+function showFavorites() {
+    let content = '<div class="goods-grid" style="grid-template-columns:repeat(2,1fr);">';
+    favorites.forEach(item => {
+        content += `<div class="goods-card" onclick="alert('商品详情')">
+            <div class="goods-img">${item.img}</div>
+            <div class="goods-info">
+                <div class="goods-title">${item.name}</div>
+                <div class="goods-price">¥${item.price}</div>
+            </div>
+        </div>`;
+    });
+    content += '</div>';
+    showModal('我的收藏', content);
+}
+
+// 关注店铺
+function showFollowShops() {
+    let content = '<div>';
+    followShops.forEach(shop => {
+        content += `<div style="display:flex; align-items:center; gap:16px; padding:16px; border-bottom:1px solid #eee;">
+            <div style="width:50px; height:50px; background:#e8f5e9; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:24px;">${shop.logo}</div>
+            <div style="flex:1;">
+                <div><strong>${shop.name}</strong></div>
+                <div style="font-size:12px; color:#888;">粉丝 ${shop.fans}</div>
+            </div>
+            <button class="btn-outline" style="padding:4px 16px;" onclick="alert('进入店铺')">进店</button>
+        </div>`;
+    });
+    content += '</div>';
+    showModal('关注店铺', content);
+}
+
+// 浏览记录
+function showBrowseHistory() {
+    let content = '<div class="goods-grid" style="grid-template-columns:repeat(2,1fr);">';
+    browseHistory.forEach(item => {
+        content += `<div class="goods-card" onclick="alert('商品详情')">
+            <div class="goods-img">${item.img}</div>
+            <div class="goods-info">
+                <div class="goods-title">${item.name}</div>
+                <div class="goods-price">¥${item.price}</div>
+                <div style="font-size:10px; color:#888;">浏览于 ${item.time}</div>
+            </div>
+        </div>`;
+    });
+    content += '</div>';
+    showModal('浏览记录', content);
+}
+
+// 客服消息
+function showCustomerMessages() {
+    let content = '<div>';
+    customerMessages.forEach(msg => {
+        content += `<div style="display:flex; align-items:center; gap:12px; padding:16px; border-bottom:1px solid #eee; cursor:pointer;" onclick="alert('进入聊天')">
+            <div style="width:48px; height:48px; background:#e8f5e9; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:20px;">🏪</div>
+            <div style="flex:1;">
+                <div><strong>${msg.shop}</strong> ${msg.unread > 0 ? `<span style="background:#e74c3c; color:white; font-size:10px; padding:2px 6px; border-radius:50%;">${msg.unread}</span>` : ''}</div>
+                <div style="font-size:12px; color:#888;">${msg.lastMsg}</div>
+            </div>
+            <div style="font-size:11px; color:#888;">${msg.time}</div>
+        </div>`;
+    });
+    content += '</div>';
+    showModal('客服消息', content);
+}
+
+// 设置页面
+function showSettingsPage() {
+    let content = `
+        <div class="setting-item" style="display:flex; justify-content:space-between; padding:12px 0; border-bottom:1px solid #eee;">
+            <span>修改密码</span>
+            <i class="fas fa-chevron-right" style="color:#ccc;"></i>
+        </div>
+        <div class="setting-item" style="display:flex; justify-content:space-between; padding:12px 0; border-bottom:1px solid #eee;">
+            <span>绑定手机</span>
+            <i class="fas fa-chevron-right" style="color:#ccc;"></i>
+        </div>
+        <div class="setting-item" style="display:flex; justify-content:space-between; padding:12px 0; border-bottom:1px solid #eee;">
+            <span>绑定邮箱</span>
+            <i class="fas fa-chevron-right" style="color:#ccc;"></i>
+        </div>
+        <div class="setting-item" style="display:flex; justify-content:space-between; padding:12px 0;">
+            <span>消息通知</span>
+            <i class="fas fa-chevron-right" style="color:#ccc;"></i>
+        </div>
+    `;
+    showModal('账户设置', content);
+}
+
+function showCouponPage() { alert('优惠券功能开发中'); }
+function showContributionPage() { alert('贡献记录开发中'); }
+function showHelpCenter() { alert('帮助中心开发中'); }
+function showAboutUs() { alert('关于我们开发中'); }
+
+function logout() {
+    if (confirm('确定要退出登录吗？')) {
+        localStorage.clear();
+        alert('已退出登录');
+        window.location.href = 'gzd-login.html';
+    }
+}
+
+// 通用弹窗
+function showModal(title, content) {
+    let modal = document.getElementById('profileModal');
+    if (!modal) {
+        modal = document.createElement('div');
+        modal.id = 'profileModal';
+        modal.className = 'modal';
+        modal.innerHTML = `
+            <div class="modal-content" style="width:500px; max-width:90%; max-height:80%; overflow:auto;">
+                <div class="modal-header" style="display:flex; justify-content:space-between; padding-bottom:12px; border-bottom:1px solid #eee;">
+                    <h3 id="modalTitle">标题</h3>
+                    <span onclick="closeProfileModal()" style="cursor:pointer; font-size:24px;">&times;</span>
+                </div>
+                <div id="modalBody" style="padding-top:16px;"></div>
+            </div>
+        `;
+        document.body.appendChild(modal);
+    }
+    document.getElementById('modalTitle').innerText = title;
+    document.getElementById('modalBody').innerHTML = content;
+    modal.style.display = 'flex';
+}
+
+function closeProfileModal() {
+    let modal = document.getElementById('profileModal');
+    if (modal) modal.style.display = 'none';
+}
+
+// 初始化我的板块
+function initProfilePage() {
+    document.getElementById('profilePoints').innerText = userProfile.points;
+    updateOrderStats();
+}
+
+initProfilePage();
+</script>
+
+<style>
+/* 我的板块专属样式 */
+.user-info-card {
+    background: linear-gradient(135deg, #29a672, #1f8a5c);
+    border-radius: 20px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+    color: white;
+}
+
+.user-avatar-large {
+    width: 60px;
+    height: 60px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+}
+
+.user-info-detail {
+    flex: 1;
+}
+
+.user-name {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.user-level {
+    font-size: 11px;
+    background: rgba(255,255,255,0.2);
+    padding: 2px 8px;
+    border-radius: 20px;
+    margin-left: 8px;
+}
+
+.user-phone {
+    font-size: 13px;
+    opacity: 0.8;
+}
+
+.user-settings {
+    width: 36px;
+    height: 36px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.stats-card {
+    background: white;
+    border-radius: 20px;
+    padding: 20px;
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 20px;
+    border: 1px solid var(--border-color);
+}
+
+.stat-item {
+    text-align: center;
+    cursor: pointer;
+    flex: 1;
+}
+
+.stat-value {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--text-dark);
+}
+
+.stat-label {
+    font-size: 12px;
+    color: #888;
+    margin-top: 4px;
+}
+
+.stat-divider {
+    width: 1px;
+    background: #eee;
+}
+
+.order-tabs {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 16px;
+}
+
+.order-tab {
+    text-align: center;
+    cursor: pointer;
+    flex: 1;
+    position: relative;
+}
+
+.order-tab i {
+    font-size: 22px;
+    color: #888;
+    margin-bottom: 6px;
+    display: block;
+}
+
+.order-tab span {
+    font-size: 12px;
+    color: #666;
+}
+
+.order-badge {
+    position: absolute;
+    top: -8px;
+    right: 20px;
+    background: #e74c3c;
+    color: white;
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 50%;
+    min-width: 18px;
+}
+
+.section-card {
+    background: white;
+    border-radius: 20px;
+    margin-bottom: 16px;
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    border-bottom: 1px solid #f0f2f5;
+}
+
+.section-title {
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.section-more {
+    font-size: 12px;
+    color: #888;
+    cursor: pointer;
+}
+
+.menu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 20px;
+    border-bottom: 1px solid #f0f2f5;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.menu-item:last-child {
+    border-bottom: none;
+}
+
+.menu-item:hover {
+    background: #f8fafc;
+}
+
+.menu-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.menu-left i {
+    width: 22px;
+    font-size: 18px;
+}
+
+.goods-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.goods-card {
+    background: white;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.goods-img {
+    height: 120px;
+    background: #f8fafc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+}
+
+.goods-info {
+    padding: 12px;
+}
+
+.goods-title {
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.goods-price {
+    color: var(--danger);
+    font-weight: bold;
+    font-size: 16px;
+}
+</style>
+
+        <!-- ========== 购物车页面 ========== -->
+       <!-- 购物车板块 -->
+
+<!-- 购物车板块 -->
+<div id="cartPage" class="page-content">
+    <div class="cart-header">
+        <h2><i class="fas fa-shopping-cart"></i> 购物车</h2>
+        <span class="clear-cart-btn" id="clearCartBtn">清空购物车</span>
+    </div>
+
+    <div id="cartListContainer">
+        <div id="cartItemsList"></div>
+        <div id="cartEmptyMsg" class="cart-empty" style="display: none;">
+            <i class="fas fa-shopping-cart"></i>
+            <p>购物车还是空的</p>
+            <button class="btn-primary" id="goShoppingBtn">去逛逛</button>
+        </div>
+    </div>
+
+    <div id="cartFooterBar" class="cart-footer" style="display: none;">
+        <div class="cart-footer-left">
+            <label class="checkbox-label">
+                <input type="checkbox" id="cartSelectAll">
+                <span>全选</span>
+            </label>
+            <span class="unselect-all" id="cartUnselectAll">取消全选</span>
+            <span class="delete-selected" id="cartDeleteSelected">删除选中</span>
+        </div>
+        <div class="cart-footer-right">
+            <div class="price-detail">
+                <div class="price-row"><span>商品合计</span><span id="cartTotalPrice">¥0.00</span></div>
+                <div class="price-row discount-row">
+                    <span>积分抵扣</span>
+                    <div class="discount-control">
+                        <input type="number" id="cartDiscountPoints" placeholder="输入积分" min="0" step="10" value="0">
+                        <span class="points-hint">可用积分: <span id="cartUserPoints">1280</span></span>
+                    </div>
+                </div>
+                <div class="price-row final-price"><span>实付金额</span><span id="cartFinalPrice">¥0.00</span></div>
+            </div>
+            <button class="checkout-btn" id="cartCheckoutBtn">去结算</button>
+        </div>
+    </div>
+</div>
+
+<style>
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #f0f2f5;
+}
+.cart-header h2 { font-size: 20px; color: #1e2a3e; }
+.clear-cart-btn { color: #e74c3c; cursor: pointer; font-size: 13px; padding: 6px 12px; border-radius: 20px; }
+.clear-cart-btn:hover { background: #ffebee; }
+
+.cart-item {
+    background: white;
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 12px;
+    border: 1px solid #e9edf2;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+.cart-item-checkbox { width: 20px; height: 20px; cursor: pointer; accent-color: #29a672; }
+.cart-item-img { width: 80px; height: 80px; background: #f8fafc; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 40px; cursor: pointer; }
+.cart-item-info { flex: 1; cursor: pointer; }
+.cart-item-name { font-weight: 600; font-size: 15px; margin-bottom: 4px; }
+.cart-item-price { color: #e74c3c; font-weight: bold; font-size: 18px; }
+.cart-item-origin { font-size: 12px; color: #bbb; text-decoration: line-through; margin-left: 8px; }
+.cart-item-actions { display: flex; align-items: center; gap: 16px; }
+.qty-control { display: flex; align-items: center; border: 1px solid #d0d7de; border-radius: 30px; overflow: hidden; }
+.qty-btn { width: 32px; height: 32px; background: white; border: none; cursor: pointer; font-size: 18px; }
+.qty-btn:hover { background: #f5f5f5; }
+.qty-input { width: 45px; text-align: center; border: none; border-left: 1px solid #d0d7de; border-right: 1px solid #d0d7de; font-size: 14px; outline: none; }
+.delete-item { color: #e74c3c; cursor: pointer; font-size: 18px; padding: 6px; }
+
+.cart-empty { text-align: center; padding: 80px 20px; color: #888; }
+.cart-empty i { font-size: 64px; margin-bottom: 16px; opacity: 0.5; }
+
+.cart-footer {
+    background: white;
+    border-radius: 16px;
+    border: 1px solid #e9edf2;
+    padding: 20px;
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
+}
+.cart-footer-left { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.checkbox-label { display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 14px; }
+.unselect-all { color: #888; cursor: pointer; font-size: 13px; padding: 4px 12px; border-radius: 20px; }
+.unselect-all:hover { background: #f0f2f5; }
+.delete-selected { color: #e74c3c; cursor: pointer; font-size: 13px; padding: 4px 12px; border-radius: 20px; }
+.delete-selected:hover { background: #ffebee; }
+.cart-footer-right { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+.price-detail { text-align: right; }
+.price-row { margin-bottom: 6px; font-size: 14px; }
+.price-row span:first-child { color: #888; margin-right: 16px; }
+.discount-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.discount-control input { width: 110px; padding: 6px 10px; border: 1px solid #d0d7de; border-radius: 30px; font-size: 13px; outline: none; }
+.discount-control input:focus { border-color: #29a672; }
+.points-hint { font-size: 12px; color: #29a672; }
+.final-price { font-size: 18px; font-weight: bold; margin-top: 8px; padding-top: 8px; border-top: 1px solid #f0f2f5; }
+.final-price span:last-child { color: #e74c3c; font-size: 22px; }
+.checkout-btn { background: #29a672; color: white; border: none; padding: 12px 32px; border-radius: 40px; font-weight: bold; font-size: 16px; cursor: pointer; }
+.checkout-btn:hover { background: #1f8a5c; }
+
+@media (max-width: 700px) {
+    .cart-item { flex-direction: column; align-items: stretch; }
+    .cart-item-actions { justify-content: flex-end; }
+    .cart-footer { flex-direction: column; align-items: stretch; }
+    .cart-footer-left { justify-content: space-between; }
+}
+</style>
+
+<script>
+(function() {
+    // ========== 购物车数据 ==========
+    let cartList = [
+        { id: 1, name: "可降解餐具套装", price: 89.9, originPrice: 129, img: "🍽️", count: 1, checked: true, stock: 99 },
+        { id: 2, name: "太阳能充电宝", price: 129, originPrice: 199, img: "🔋", count: 1, checked: true, stock: 50 },
+        { id: 3, name: "不锈钢环保水杯", price: 59, originPrice: 99, img: "🥤", count: 2, checked: false, stock: 100 }
+    ];
+    let myPoints = 1280;
+    let usedPoints = 0;
+    let discountAmount = 0;
+    const POINTS_RATE = 100;
+
+    // DOM 元素
+    let cartItemsDiv, emptyDiv, footerDiv, selectAllCheckbox, unselectAllBtn, deleteSelectedBtn, clearCartBtn, checkoutBtn, discountInput, goShoppingBtn;
+
+    // 保存到本地
+    function saveToStorage() {
+        localStorage.setItem('shoppingCart', JSON.stringify(cartList));
+        localStorage.setItem('userPoints', myPoints);
+    }
+
+    // 从本地加载
+    function loadFromStorage() {
+        const savedCart = localStorage.getItem('shoppingCart');
+        const savedPoints = localStorage.getItem('userPoints');
+        if (savedCart) {
+            try {
+                cartList = JSON.parse(savedCart);
+            } catch(e) {}
+        }
+        if (savedPoints) {
+            myPoints = parseInt(savedPoints) || 1280;
+        }
+    }
+
+    // 获取选中商品总价
+    function getSelectedTotal() {
+        let total = 0;
+        for (let i = 0; i < cartList.length; i++) {
+            if (cartList[i].checked) {
+                total += cartList[i].price * cartList[i].count;
+            }
+        }
+        return total;
+    }
+
+    // 更新底部结算栏
+    function updateFooterDisplay() {
+        const selectedTotal = getSelectedTotal();
+        const finalPrice = Math.max(0, selectedTotal - discountAmount);
+        
+        const totalEl = document.getElementById('cartTotalPrice');
+        const finalEl = document.getElementById('cartFinalPrice');
+        const pointsEl = document.getElementById('cartUserPoints');
+        if (totalEl) totalEl.innerText = `¥${selectedTotal.toFixed(2)}`;
+        if (finalEl) finalEl.innerText = `¥${finalPrice.toFixed(2)}`;
+        if (pointsEl) pointsEl.innerText = myPoints;
+        
+        // 更新全选状态
+        if (selectAllCheckbox && cartList.length > 0) {
+            let allChecked = true;
+            for (let i = 0; i < cartList.length; i++) {
+                if (!cartList[i].checked) { allChecked = false; break; }
+            }
+            selectAllCheckbox.checked = allChecked;
+        }
+    }
+
+    // 更新购物车角标
+    function updateCartBadge() {
+        let total = 0;
+        for (let i = 0; i < cartList.length; i++) {
+            total += cartList[i].count;
+        }
+        const badge = document.querySelector('.cart-badge');
+        if (badge) badge.innerText = total;
+    }
+
+    // 渲染购物车列表
+    function renderCart() {
+        if (!cartItemsDiv) return;
+        
+        if (cartList.length === 0) {
+            cartItemsDiv.innerHTML = '';
+            if (emptyDiv) emptyDiv.style.display = 'block';
+            if (footerDiv) footerDiv.style.display = 'none';
+            return;
+        }
+        
+        if (emptyDiv) emptyDiv.style.display = 'none';
+        if (footerDiv) footerDiv.style.display = 'flex';
+        
+        let html = '';
+        for (let i = 0; i < cartList.length; i++) {
+            const item = cartList[i];
+            html += `
+                <div class="cart-item" data-id="${item.id}">
+                    <input type="checkbox" class="cart-item-checkbox" ${item.checked ? 'checked' : ''} data-id="${item.id}">
+                    <div class="cart-item-img" data-id="${item.id}">${item.img}</div>
+                    <div class="cart-item-info" data-id="${item.id}">
+                        <div class="cart-item-name">${item.name}</div>
+                        <div class="cart-item-price">¥${item.price.toFixed(2)}<span class="cart-item-origin">¥${item.originPrice}</span></div>
+                    </div>
+                    <div class="cart-item-actions">
+                        <div class="qty-control">
+                            <button class="qty-btn" data-id="${item.id}" data-delta="-1">-</button>
+                            <input type="text" class="qty-input" value="${item.count}" readonly data-id="${item.id}">
+                            <button class="qty-btn" data-id="${item.id}" data-delta="1">+</button>
+                        </div>
+                        <span class="delete-item" data-id="${item.id}">🗑️</span>
+                    </div>
+                </div>
+            `;
+        }
+        cartItemsDiv.innerHTML = html;
+        
+        // 绑定复选框事件
+        document.querySelectorAll('.cart-item-checkbox').forEach(cb => {
+            cb.addEventListener('change', function(e) {
+                const id = parseInt(this.getAttribute('data-id'));
+                for (let i = 0; i < cartList.length; i++) {
+                    if (cartList[i].id === id) {
+                        cartList[i].checked = this.checked;
+                        break;
+                    }
+                }
+                saveToStorage();
+                updateFooterDisplay();
+            });
+        });
+        
+        // 绑定图片/信息点击事件（跳转商品详情）
+        document.querySelectorAll('.cart-item-img, .cart-item-info').forEach(el => {
+            el.addEventListener('click', function(e) {
+                const id = parseInt(this.getAttribute('data-id'));
+                window.location.href = `gzd-product-detail.html?id=${id}`;
+            });
+        });
+        
+        // 绑定数量按钮事件
+        document.querySelectorAll('.qty-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const id = parseInt(this.getAttribute('data-id'));
+                const delta = parseInt(this.getAttribute('data-delta'));
+                for (let i = 0; i < cartList.length; i++) {
+                    if (cartList[i].id === id) {
+                        let newCount = cartList[i].count + delta;
+                        if (newCount < 1) {
+                            if (confirm('确定要删除该商品吗？')) {
+                                cartList.splice(i, 1);
+                            }
+                        } else if (newCount > cartList[i].stock) {
+                            alert(`库存不足，最多购买${cartList[i].stock}件`);
+                        } else {
+                            cartList[i].count = newCount;
+                        }
+                        break;
+                    }
+                }
+                saveToStorage();
+                renderCart();
+                updateCartBadge();
+            });
+        });
+        
+        // 绑定删除按钮事件
+        document.querySelectorAll('.delete-item').forEach(del => {
+            del.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const id = parseInt(this.getAttribute('data-id'));
+                if (confirm('确定删除该商品吗？')) {
+                    for (let i = 0; i < cartList.length; i++) {
+                        if (cartList[i].id === id) {
+                            cartList.splice(i, 1);
+                            break;
+                        }
+                    }
+                    saveToStorage();
+                    renderCart();
+                    updateCartBadge();
+                    updateFooterDisplay();
+                    
+                    // 重置积分抵扣
+                    usedPoints = 0;
+                    discountAmount = 0;
+                    if (discountInput) discountInput.value = '';
+                }
+            });
+        });
+        
+        updateFooterDisplay();
+    }
+
+    // 全选
+    function selectAll() {
+        for (let i = 0; i < cartList.length; i++) {
+            cartList[i].checked = true;
+        }
+        saveToStorage();
+        renderCart();
+    }
+
+    // 取消全选（只取消勾选，不删除商品）
+    function unselectAll() {
+        for (let i = 0; i < cartList.length; i++) {
+            cartList[i].checked = false;
+        }
+        saveToStorage();
+        renderCart();
+    }
+
+    // 删除选中商品（删除所有勾选的商品）
+    function deleteSelected() {
+        const selectedItems = [];
+        for (let i = 0; i < cartList.length; i++) {
+            if (cartList[i].checked) {
+                selectedItems.push(cartList[i]);
+            }
+        }
+        
+        if (selectedItems.length === 0) {
+            alert('请先勾选要删除的商品');
+            return;
+        }
+        
+        if (confirm(`确定删除选中的 ${selectedItems.length} 件商品吗？`)) {
+            const newList = [];
+            for (let i = 0; i < cartList.length; i++) {
+                if (!cartList[i].checked) {
+                    newList.push(cartList[i]);
+                }
+            }
+            cartList = newList;
+            saveToStorage();
+            renderCart();
+            updateCartBadge();
+            
+            // 重置积分抵扣
+            usedPoints = 0;
+            discountAmount = 0;
+            if (discountInput) discountInput.value = '';
+            updateFooterDisplay();
+        }
+    }
+
+    // 清空购物车
+    function clearAllCart() {
+        if (cartList.length === 0) {
+            alert('购物车已是空的');
+            return;
+        }
+        if (confirm('确定清空购物车吗？')) {
+            cartList = [];
+            saveToStorage();
+            renderCart();
+            updateCartBadge();
+            usedPoints = 0;
+            discountAmount = 0;
+            if (discountInput) discountInput.value = '';
+            updateFooterDisplay();
+        }
+    }
+
+    // 计算积分抵扣
+    function calcDiscount() {
+        let points = parseInt(discountInput ? discountInput.value : 0) || 0;
+        const selectedTotal = getSelectedTotal();
+        const maxDiscountByAmount = selectedTotal;
+        const maxDiscountByPoints = Math.floor(myPoints / POINTS_RATE);
+        const maxDiscount = Math.min(maxDiscountByAmount, maxDiscountByPoints);
+        const maxPoints = maxDiscount * POINTS_RATE;
+        
+        if (points < 0) points = 0;
+        if (points > myPoints) {
+            points = myPoints;
+            alert(`积分不足，最多使用 ${myPoints} 积分`);
+        }
+        if (points > maxPoints) {
+            points = maxPoints;
+            alert(`本次最多抵扣 ${maxPoints} 积分 (¥${maxDiscount.toFixed(2)})`);
+        }
+        
+        usedPoints = points;
+        discountAmount = usedPoints / POINTS_RATE;
+        if (discountInput) discountInput.value = usedPoints;
+        updateFooterDisplay();
+    }
+
+    // 结算
+    function doCheckout() {
+        const selectedItems = [];
+        for (let i = 0; i < cartList.length; i++) {
+            if (cartList[i].checked) {
+                selectedItems.push(cartList[i]);
+            }
+        }
+        if (selectedItems.length === 0) {
+            alert('请选择要结算的商品');
+            return;
+        }
+        
+        const total = getSelectedTotal();
+        const final = Math.max(0, total - discountAmount);
+        const earnPoints = Math.floor(final / 10);
+        
+        if (confirm(`确认购买 ${selectedItems.length} 件商品，实付 ¥${final.toFixed(2)}，获得 ${earnPoints} 碳积分？`)) {
+            myPoints = myPoints - usedPoints + earnPoints;
+            
+            // 移除已购商品
+            const newList = [];
+            for (let i = 0; i < cartList.length; i++) {
+                if (!cartList[i].checked) {
+                    newList.push(cartList[i]);
+                }
+            }
+            cartList = newList;
+            saveToStorage();
+            
+            usedPoints = 0;
+            discountAmount = 0;
+            if (discountInput) discountInput.value = '';
+            
+            renderCart();
+            updateCartBadge();
+            alert(`下单成功！获得 ${earnPoints} 碳积分`);
+            
+            // 刷新页面上的积分显示
+            const headerPoints = document.getElementById('headerPoints');
+            if (headerPoints) headerPoints.innerText = myPoints;
+            const pointsValue = document.getElementById('pointsValue');
+            if (pointsValue) pointsValue.innerText = myPoints;
+        }
+    }
+
+    // 跳转商城
+    function goToMall() {
+        // 返回 gzd.html 的 mall 板块
+        window.location.href = 'gzd.html?tab=mall';
+    }
+
+    // 初始化
+    function init() {
+        cartItemsDiv = document.getElementById('cartItemsList');
+        emptyDiv = document.getElementById('cartEmptyMsg');
+        footerDiv = document.getElementById('cartFooterBar');
+        selectAllCheckbox = document.getElementById('cartSelectAll');
+        unselectAllBtn = document.getElementById('cartUnselectAll');
+        deleteSelectedBtn = document.getElementById('cartDeleteSelected');
+        clearCartBtn = document.getElementById('clearCartBtn');
+        checkoutBtn = document.getElementById('cartCheckoutBtn');
+        discountInput = document.getElementById('cartDiscountPoints');
+        goShoppingBtn = document.getElementById('goShoppingBtn');
+        
+        loadFromStorage();
+        renderCart();
+        updateCartBadge();
+        
+        if (selectAllCheckbox) selectAllCheckbox.addEventListener('change', selectAll);
+        if (unselectAllBtn) unselectAllBtn.addEventListener('click', unselectAll);
+        if (deleteSelectedBtn) deleteSelectedBtn.addEventListener('click', deleteSelected);
+        if (clearCartBtn) clearCartBtn.addEventListener('click', clearAllCart);
+        if (checkoutBtn) checkoutBtn.addEventListener('click', doCheckout);
+        if (discountInput) discountInput.addEventListener('input', calcDiscount);
+        if (goShoppingBtn) goShoppingBtn.addEventListener('click', goToMall);
+    }
+    
+    init();
+})();
+</script>
+
+    </main>
+
+    <!-- 右下角固定工具栏 -->
+    <div class="side-toolbar">
+        <div class="toolbar-item" onclick="alert('消息中心开发中')">
+            <span class="toolbar-icon">💬</span>
+            <span class="toolbar-text">消息中心</span>
+        </div>
+        <div class="toolbar-item" onclick="alert('官方客服开发中')">
+            <span class="toolbar-icon">🎧</span>
+            <span class="toolbar-text">官方客服</span>
+        </div>
+        <div class="toolbar-item" onclick="alert('反馈建议开发中')">
+            <span class="toolbar-icon">✍️</span>
+            <span class="toolbar-text">反馈建议</span>
+        </div>
+        <div class="toolbar-item" onclick="scrollToTop()">
+            <span class="toolbar-icon">🚀</span>
+            <span class="toolbar-text">回到顶部</span>
+        </div>
+    </div>
+
+    <!-- 举报弹窗 -->
+    <div id="reportModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header"><span>环境问题举报</span><span onclick="closeModal('reportModal')" style="cursor:pointer;">&times;</span></div>
+            <textarea id="reportDesc" rows="4" style="width:100%; padding:12px; border:1px solid #ddd; border-radius:12px; margin-bottom:16px;" placeholder="请描述发现的环境问题..."></textarea>
+            <button class="btn-primary" onclick="submitReport()">提交举报</button>
+        </div>
+    </div>
+
+    <!-- 环保活动弹窗 -->
+    <div id="activityModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header"><span>🌱 环保活动</span><span onclick="closeModal('activityModal')" style="cursor:pointer;">&times;</span></div>
+            <div class="activity-item"><div><strong>线下植树活动</strong><div style="font-size:12px;color:#888;">时间：2026年4月20日</div></div><button class="btn-primary" style="padding:4px 12px;" onclick="alert('报名成功')">报名</button></div>
+            <div class="activity-item"><div><strong>垃圾分类宣传日</strong><div style="font-size:12px;color:#888;">时间：2026年4月25日</div></div><button class="btn-primary" style="padding:4px 12px;" onclick="alert('报名成功')">报名</button></div>
+            <div class="activity-item"><div><strong>低碳出行挑战赛</strong><div style="font-size:12px;color:#888;">时间：2026年5月1日-5月31日</div></div><button class="btn-primary" style="padding:4px 12px;" onclick="alert('报名成功')">参与</button></div>
+        </div>
+    </div>
+
+    <!-- 政策浏览弹窗 -->
+    <div id="policyModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header"><span>📜 环保政策</span><span onclick="closeModal('policyModal')" style="cursor:pointer;">&times;</span></div>
+            <div class="activity-item"><div><strong>绿色工厂专项补贴政策</strong><div style="font-size:12px;color:#888;">2026年3月发布</div></div><button class="btn-outline" style="padding:4px 12px;" onclick="alert('详情开发中')">查看</button></div>
+            <div class="activity-item"><div><strong>碳排放权交易管理办法</strong><div style="font-size:12px;color:#888;">2026年4月实施</div></div><button class="btn-outline" style="padding:4px 12px;" onclick="alert('详情开发中')">查看</button></div>
+            <div class="activity-item"><div><strong>绿色采购促进条例</strong><div style="font-size:12px;color:#888;">2026年1月发布</div></div><button class="btn-outline" style="padding:4px 12px;" onclick="alert('详情开发中')">查看</button></div>
+        </div>
+    </div>
+
+    <!-- 答题弹窗 -->
+    <div id="quizModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header"><span>环保知识问答</span><span onclick="closeModal('quizModal')" style="cursor:pointer;">&times;</span></div>
+            <div id="quizContent"></div>
+            <button class="btn-primary" style="margin-top:16px;" onclick="submitQuiz()">提交答案</button>
+        </div>
+    </div>
+
+   <footer>
+    <div class="footer-links">
+        <a href="#" onclick="showAboutPage()">关于我们</a>
+        <span class="footer-divider">|</span>
+        <a href="#" onclick="showPrivacyPage()">隐私政策</a>
+        <span class="footer-divider">|</span>
+        <a href="#" onclick="showHelpPage()">帮助中心</a>
+        <span class="footer-divider">|</span>
+        <a href="#" onclick="showContactPage()">联系我们</a>
+    </div>
+    <div class="footer-copyright">
+        © 2026 EcoGov 绿色生态监管平台
+    </div>
+</footer>
+
+<style>
+footer {
+    background: #2b333e;
+    padding: 20px 5%;
+    text-align: center;
+}
+
+.footer-links {
+    margin-bottom: 12px;
+}
+
+.footer-links a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    margin: 0 12px;
+    transition: 0.2s;
+}
+
+.footer-links a:hover {
+    color: var(--primary-green);
+}
+
+.footer-divider {
+    color: #666;
+    font-size: 14px;
+}
+
+.footer-copyright {
+    color: #aaa;
+    font-size: 12px;
+}
+</style>
+
+<script>
+    // ========== 商品数据 ==========
+    let goodsData = [
+        { id: 1, name: "可降解餐具套装", price: 89.9, img: "🍽️" },
+        { id: 2, name: "不锈钢环保水杯", price: 59, img: "🥤" },
+        { id: 3, name: "太阳能充电宝", price: 129, img: "🔋" },
+        { id: 4, name: "绿植盆栽礼盒", price: 39.9, img: "🌵" }
+    ];
+
+    // 积分兑换商品
+    let exchangeItems = [
+        { name: "绿能服务优惠券", points: 100 },
+        { name: "环保帆布袋", points: 200 },
+        { name: "绿植盆栽", points: 300 }
+    ];
+
+    let cart = [];
+    let userPoints = 1280;
+
+    // 从localStorage加载购物车
+    let savedCart = localStorage.getItem('publicCart');
+    if (savedCart) cart = JSON.parse(savedCart);
+    updateCartBadge();
+
+    // ========== 页面切换函数 ==========
+    function showHomePage() {
+        document.getElementById('homePage').style.display = 'block';
+        document.getElementById('mallPage').style.display = 'none';
+        document.getElementById('pointsPage').style.display = 'none';
+        document.getElementById('profilePage').style.display = 'none';
+        document.getElementById('cartPage').style.display = 'none';
+        // 更新导航高亮
+        document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+        document.getElementById('homeNav').classList.add('active');
+    }
+
+    function showMallPage() {
+        document.getElementById('homePage').style.display = 'none';
+        document.getElementById('mallPage').style.display = 'block';
+        document.getElementById('pointsPage').style.display = 'none';
+        document.getElementById('profilePage').style.display = 'none';
+        document.getElementById('cartPage').style.display = 'none';
+        document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+        document.getElementById('mallNav').classList.add('active');
+        loadMallGoods();
+    }
+
+    function showPointsPage() {
+        document.getElementById('homePage').style.display = 'none';
+        document.getElementById('mallPage').style.display = 'none';
+        document.getElementById('pointsPage').style.display = 'block';
+        document.getElementById('profilePage').style.display = 'none';
+        document.getElementById('cartPage').style.display = 'none';
+        document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+        document.getElementById('pointsNav').classList.add('active');
+        updatePointsDisplay();
+        renderExchangeList();
+    }
+
+    function showProfilePage() {
+        document.getElementById('homePage').style.display = 'none';
+        document.getElementById('mallPage').style.display = 'none';
+        document.getElementById('pointsPage').style.display = 'none';
+        document.getElementById('profilePage').style.display = 'block';
+        document.getElementById('cartPage').style.display = 'none';
+        document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+        document.getElementById('profileNav').classList.add('active');
+    }
+
+    function showCartPage() {
+        document.getElementById('homePage').style.display = 'none';
+        document.getElementById('mallPage').style.display = 'none';
+        document.getElementById('pointsPage').style.display = 'none';
+        document.getElementById('profilePage').style.display = 'none';
+        document.getElementById('cartPage').style.display = 'block';
+        document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+        loadCart();
+    }
+
+    // ========== 商城功能 ==========
+    function loadMallGoods() {
+        let html = '';
+        goodsData.forEach(g => {
+            html += `<div class="product-card" onclick="addToCart(${g.id})">
+                        <div class="product-img">${g.img}</div>
+                        <div class="product-info">
+                            <div class="product-title">${g.name}</div>
+                            <div class="product-price">¥${g.price}</div>
+                            <div class="green-badge"><i class="fas fa-leaf"></i> 绿色认证</div>
+                        </div>
+                    </div>`;
+        });
+        document.getElementById('mallGoodsGrid').innerHTML = html;
+    }
+
+   function addToCart(id) {
+    let product = allGoods.find(g => g.id === id);
+    if (!product) return;
+    
+    // 统一使用 'shoppingCart' 作为存储 key
+    let cart = JSON.parse(localStorage.getItem('shoppingCart') || '[]');
+    let existing = cart.find(item => item.id === id);
+    
+    if (existing) {
+        existing.count++;
+    } else {
+        cart.push({
+            id: product.id,
+            name: product.name,
+            price: product.price,
+            originPrice: product.originPrice || product.price * 1.5,
+            img: product.img,
+            count: 1,
+            checked: true,
+            stock: 99
+        });
+    }
+    
+    localStorage.setItem('shoppingCart', JSON.stringify(cart));
+    
+    // 更新购物车角标
+    let total = 0;
+    for (let i = 0; i < cart.length; i++) {
+        total += cart[i].count;
+    }
+    let badge = document.querySelector('.cart-badge');
+    if (badge) badge.innerText = total;
+    
+    alert(`已添加 ${product.name} 到购物车`);
+}
+
+    function saveCart() {
+        localStorage.setItem('publicCart', JSON.stringify(cart));
+    }
+
+    function updateCartBadge() {
+        let total = cart.reduce((sum, i) => sum + i.count, 0);
+        document.querySelector('.cart-badge').innerText = total;
+    }
+
+    function loadCart() {
+        let container = document.getElementById('cartList');
+        let emptyDiv = document.getElementById('cartEmpty');
+        if (cart.length === 0) {
+            container.innerHTML = '';
+            emptyDiv.style.display = 'block';
+            return;
+        }
+        emptyDiv.style.display = 'none';
+        let html = '';
+        let total = 0;
+        cart.forEach((item, idx) => {
+            total += item.price * item.count;
+            html += `<div style="display:flex; justify-content:space-between; align-items:center; padding:16px; border-bottom:1px solid #eee;">
+                        <div style="flex:2;">${item.name}</div>
+                        <div>¥${item.price}</div>
+                        <div style="display:flex; align-items:center; gap:10px;">
+                            <button onclick="changeQty(${idx}, -1)">-</button>
+                            <span>${item.count}</span>
+                            <button onclick="changeQty(${idx}, 1)">+</button>
+                        </div>
+                        <button onclick="removeCartItem(${idx})" style="color:red; background:none; border:none; cursor:pointer;">删除</button>
+                    </div>`;
+        });
+        container.innerHTML = html + `<div style="text-align:right; margin-top:16px; font-size:18px; font-weight:bold;">合计：¥${total.toFixed(2)}</div>
+                                      <button class="btn-primary" style="margin-top:16px; width:100%;" onclick="checkout()">去结算</button>`;
+    }
+
+    function changeQty(idx, delta) {
+        let newCount = cart[idx].count + delta;
+        if (newCount < 1) {
+            cart.splice(idx, 1);
+        } else {
+            cart[idx].count = newCount;
+        }
+        saveCart();
+        updateCartBadge();
+        loadCart();
+    }
+
+    function removeCartItem(idx) {
+        cart.splice(idx, 1);
+        saveCart();
+        updateCartBadge();
+        loadCart();
+    }
+
+    function checkout() {
+        if (cart.length === 0) {
+            alert('购物车是空的');
+            return;
+        }
+        let total = cart.reduce((sum, i) => sum + i.price * i.count, 0);
+        let earnPoints = Math.floor(total / 10);
+        userPoints += earnPoints;
+        updatePointsDisplay();
+        alert(`下单成功！获得 ${earnPoints} 积分`);
+        cart = [];
+        saveCart();
+        updateCartBadge();
+        loadCart();
+        showHomePage();
+    }
+
+    // ========== 积分功能 ==========
+    function updatePointsDisplay() {
+        document.getElementById('pointsValue').innerText = userPoints;
+        document.getElementById('pointsValue2').innerText = userPoints;
+    }
+
+    function dailySign() {
+        userPoints += 10;
+        updatePointsDisplay();
+        alert('签到成功！获得10积分');
+    }
+
+    function renderExchangeList() {
+        let html = '';
+        exchangeItems.forEach(item => {
+            html += `<div style="display:flex; justify-content:space-between; align-items:center; padding:12px 0; border-bottom:1px solid #eee;">
+                        <div><strong>${item.name}</strong><div style="font-size:12px;color:#888;">${item.points}积分</div></div>
+                        <button class="btn-primary" style="padding:6px 16px;" onclick="exchangeItem('${item.name}', ${item.points})">兑换</button>
+                    </div>`;
+        });
+        document.getElementById('exchangeList').innerHTML = html;
+    }
+
+    function exchangeItem(name, points) {
+        if (userPoints >= points) {
+            userPoints -= points;
+            updatePointsDisplay();
+            renderExchangeList();
+            alert(`兑换成功！获得${name}`);
+        } else {
+            alert('积分不足');
+        }
+    }
+
+    // ========== 弹窗功能 ==========
+    function openReport() { openModal('reportModal'); }
+    function openActivity() { openModal('activityModal'); }
+    function openPolicy() { openModal('policyModal'); }
+
+    function submitReport() {
+        let desc = document.getElementById('reportDesc').value.trim();
+        if (!desc) { alert('请填写问题描述'); return; }
+        userPoints += 50;
+        updatePointsDisplay();
+        alert('举报已提交！获得50积分');
+        closeModal('reportModal');
+        document.getElementById('reportDesc').value = '';
+    }
+
+    function startQuiz() {
+        document.getElementById('quizContent').innerHTML = `
+            <div><p>1. 垃圾分类主要分为几类？</p>
+            <div class="quiz-option" data-ans="B" onclick="selectQuiz(this)">A. 3类</div>
+            <div class="quiz-option" data-ans="B" onclick="selectQuiz(this)">B. 4类</div>
+            <div class="quiz-option" data-ans="B" onclick="selectQuiz(this)">C. 5类</div></div>
+            <div><p>2. 以下哪种行为最环保？</p>
+            <div class="quiz-option" data-ans="B" onclick="selectQuiz(this)">A. 开车出行</div>
+            <div class="quiz-option" data-ans="B" onclick="selectQuiz(this)">B. 骑自行车出行</div>
+            <div class="quiz-option" data-ans="B" onclick="selectQuiz(this)">C. 坐飞机出行</div></div>`;
+        openModal('quizModal');
+    }
+
+    function selectQuiz(el) {
+        let parent = el.parentElement;
+        parent.querySelectorAll('.quiz-option').forEach(opt => opt.classList.remove('selected'));
+        el.classList.add('selected');
+    }
+
+    function submitQuiz() {
+        let selected = document.querySelectorAll('.quiz-option.selected');
+        if (selected.length < 2) { alert('请完成所有题目'); return; }
+        userPoints += 30;
+        updatePointsDisplay();
+        alert('答题完成！获得30积分');
+        closeModal('quizModal');
+    }
+
+    function openModal(id) { document.getElementById(id).style.display = 'flex'; }
+    function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+
+    // ========== 轮播图逻辑 ==========
+    let currentSlide = 0;
+    let autoPlayInterval;
+
+    function showSlide(index) {
+        let slides = document.querySelectorAll('.slide');
+        let indicators = document.querySelectorAll('.indicator');
+        if (index < 0) index = slides.length - 1;
+        if (index >= slides.length) index = 0;
+        slides.forEach((s, i) => s.classList.toggle('active', i === index));
+        indicators.forEach((ind, i) => ind.classList.toggle('active', i === index));
+        currentSlide = index;
+    }
+
+    function changeSlide(direction) {
+        showSlide(currentSlide + direction);
+        resetAutoPlay();
+    }
+
+    function resetAutoPlay() {
+        if (autoPlayInterval) clearInterval(autoPlayInterval);
+        autoPlayInterval = setInterval(() => showSlide(currentSlide + 1), 5000);
+    }
+
+    function scrollToTop() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ========== 绑定导航点击事件 ==========
+    document.getElementById('homeNav').onclick = function(e) { e.preventDefault(); showHomePage(); };
+    document.getElementById('mallNav').onclick = function(e) { e.preventDefault(); showMallPage(); };
+    document.getElementById('pointsNav').onclick = function(e) { e.preventDefault(); showPointsPage(); };
+    document.getElementById('profileNav').onclick = function(e) { e.preventDefault(); showProfilePage(); };
+    document.getElementById('cartIcon').onclick = function() { showCartPage(); };
+
+    // ========== 页面初始化 ==========
+    document.addEventListener('DOMContentLoaded', function() {
+        showHomePage();
+        loadMallGoods();
+        updatePointsDisplay();
+        renderExchangeList();
+        
+        // 初始化轮播图
+        showSlide(0);
+        resetAutoPlay();
+        let carousel = document.getElementById('publicCarousel');
+        if (carousel) {
+            carousel.addEventListener('mouseenter', () => clearInterval(autoPlayInterval));
+            carousel.addEventListener('mouseleave', resetAutoPlay);
+        }
+    });
+</script>
+<script>
+// 云函数 HTTP 触发地址（固定不变）
+const API_BASE = 'https://eco-project-d2grfzzu4ca135e6d-1423499375.ap-shanghai.app.tcloudbase.com';
+
+// 调用云函数
+async function callFunction(name, data) {
+    const response = await fetch(`${API_BASE}/${name}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data || {})
+    });
+    return response.json();
+}
+</script>
+</body>
+</html>

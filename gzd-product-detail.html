@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>商品详情 - EcoPub</title>
+    <style>
+        /* 完全复刻你原有的 CSS 样式 */
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { 
+            font-family: 'Helvetica Neue', Helvetica, Arial, "Microsoft YaHei", sans-serif; 
+            background: #f5f8f5; 
+            color: #333;
+            padding: 20px;
+        }
+
+        .detail-page-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            overflow: hidden;
+            padding: 30px;
+        }
+
+        /* 顶部返回与店铺信息栏 */
+        .detail-header-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        .back-link { cursor: pointer; color: #666; font-size: 14px; }
+        .detail-shop-info { display: flex; align-items: center; gap: 20px; }
+        .shop-logo { font-size: 28px; }
+        .shop-name { font-weight: bold; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+        .tag-zy { background: #2a8c2a; color: #fff; font-size: 10px; padding: 1px 5px; border-radius: 3px; }
+        .enter-shop-btn { border: 1px solid #2a8c2a; color: #2a8c2a; padding: 2px 10px; border-radius: 12px; font-size: 12px; cursor: pointer; margin-top: 4px; display: inline-block; transition: all 0.3s ease; background-color: transparent; }
+        .enter-shop-btn:hover { background-color: #2a8c2a; color: #ffffff; transform: scale(1.05); box-shadow: 0 2px 8px rgba(42, 140, 42, 0.3); }
+        .enter-shop-btn:active { transform: scale(0.95); }
+        .customer-service { color: #888; font-size: 14px; cursor: pointer; }
+
+        .customer-service-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 20px;
+            background-color: #ffffff;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            user-select: none;
+        }
+        .customer-service-btn:hover {
+            background-color: #f4faf4;
+            border-color: #2a8c2a;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .customer-service-btn:active { transform: scale(0.95); }
+        .cs-icon { font-size: 18px; }
+        .cs-text { font-size: 14px; color: #666; font-weight: 500; }
+        .customer-service-btn:hover .cs-text { color: #2a8c2a; }
+
+        /* 主内容布局 */
+        .detail-main-content { display: flex; gap: 40px; flex-wrap: wrap; }
+
+        /* 左侧图片系统 */
+        .detail-img-section { width: 450px; }
+        .main-img-wrapper {
+            width: 450px; height: 450px; background: #f9f9f9;
+            position: relative; border-radius: 8px;
+            display: flex; align-items: center; justify-content: center; font-size: 150px;
+        }
+        .img-nav-btn {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            background: rgba(255,255,255,0.8); border: none; width: 40px; height: 40px;
+            border-radius: 50%; cursor: pointer; font-size: 20px; z-index: 5;
+        }
+        .img-nav-btn.prev { left: 10px; }
+        .img-nav-btn.next { right: 10px; }
+        
+        .fav-star {
+            position: absolute; top: 15px; right: 15px;
+            font-size: 30px; cursor: pointer; color: #ccc;
+            transition: transform 0.2s, color 0.2s; user-select: none;
+        }
+        .fav-star.active { color: #ff9800; }
+        .fav-star:hover { transform: scale(1.1); }
+
+        .img-dots {
+            position: absolute; bottom: 15px; left: 50%;
+            transform: translateX(-50%);
+            display: flex; gap: 8px;
+        }
+        .dot { width: 8px; height: 8px; background: #ddd; border-radius: 50%; }
+        .dot.active { background: #2a8c2a; }
+
+        .thumb-bar { display: flex; gap: 10px; margin-top: 15px; justify-content: center; flex-wrap: wrap; }
+        .thumb-item {
+            width: 60px; height: 60px; background: #f9f9f9; border: 2px solid #eee;
+            display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 4px; font-size: 30px;
+        }
+        .thumb-item.active { border-color: #2a8c2a; }
+
+        /* 右侧信息区 */
+        .detail-info-section { flex: 1; min-width: 280px; }
+        .detail-title { font-size: 24px; font-weight: bold; margin-bottom: 15px; }
+        .detail-price-row { margin-bottom: 25px; }
+        .price-symbol { color: #e4393c; font-size: 18px; }
+        .price-val { color: #e4393c; font-size: 32px; font-weight: bold; }
+        .price-origin { font-size: 14px; color: #999; text-decoration: line-through; margin-left: 8px; }
+        .green-badge {
+            display: inline-block;
+            background: #e8f5e9;
+            color: #2a8c2a;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+
+        .detail-spec-box { background: #fcfcfc; padding: 20px; border-radius: 8px; margin-bottom: 30px; }
+        .spec-item { display: flex; align-items: center; margin-bottom: 15px; flex-wrap: wrap; }
+        .spec-item label { width: 60px; color: #888; font-size: 14px; }
+        .spec-tags { display: flex; flex-wrap: wrap; gap: 10px; }
+        .tag { border: 1px solid #ddd; padding: 5px 15px; cursor: pointer; font-size: 13px; border-radius: 20px; transition: 0.2s; }
+        .tag.active { border-color: #2a8c2a; color: #2a8c2a; background: #f4faf4; }
+
+        .qty-selector { display: flex; border: 1px solid #ddd; width: fit-content; border-radius: 4px; overflow: hidden; }
+        .qty-selector button { width: 35px; height: 35px; border: none; background: #fff; cursor: pointer; font-size: 18px; }
+        .qty-selector button:hover { background: #f5f5f5; }
+        .qty-selector input { width: 50px; text-align: center; border: none; border-left: 1px solid #ddd; border-right: 1px solid #ddd; outline: none; }
+
+        .purchase-actions { display: flex; gap: 15px; margin-top: 20px; }
+        .btn-add-cart { flex: 1; padding: 15px; background: #333; color: #fff; border: none; cursor: pointer; font-weight: bold; border-radius: 40px; transition: 0.2s; }
+        .btn-add-cart:hover { background: #555; }
+        .btn-buy-now { flex: 1; padding: 15px; background: #2a8c2a; color: #fff; border: none; cursor: pointer; font-weight: bold; border-radius: 40px; transition: 0.2s; }
+        .btn-buy-now:hover { background: #1f6e1f; }
+
+        /* 底部描述 */
+        .detail-desc-section { margin-top: 50px; border-top: 1px solid #eee; padding-top: 30px; }
+        .desc-block { margin-bottom: 30px; }
+        .desc-block h4 { border-left: 4px solid #2a8c2a; padding-left: 10px; margin-bottom: 15px; }
+        .desc-block p { font-size: 14px; color: #666; line-height: 2; }
+
+        /* 弹窗 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            width: 300px;
+            padding: 24px;
+            text-align: center;
+        }
+        .modal-content i { font-size: 48px; margin-bottom: 12px; }
+        .btn-primary {
+            background: #2a8c2a;
+            color: white;
+            border: none;
+            padding: 8px 24px;
+            border-radius: 30px;
+            cursor: pointer;
+            margin-top: 16px;
+        }
+
+        /* 入场/出场动画 */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeOut {
+            from { opacity: 1; transform: translateY(0); }
+            to { opacity: 0; transform: translateY(-10px); }
+        }
+        body { animation: fadeIn 0.4s ease-out; }
+        .page-exit { animation: fadeOut 0.3s ease-in forwards; pointer-events: none; }
+
+        @media (max-width: 800px) {
+            .detail-main-content { flex-direction: column; }
+            .detail-img-section { width: 100%; }
+            .main-img-wrapper { width: 100%; height: auto; aspect-ratio: 1/1; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="detail-page-container">
+    <div class="detail-header-nav">
+        <div class="back-link" onclick="goBack()">❮ 返回商城</div>
+        <div class="detail-shop-info">
+            <span class="shop-logo">🌿</span>
+            <div class="shop-text">
+                <div class="shop-name">EcoPub 官方旗舰店 <span class="tag-zy">自营</span></div>
+                <div class="enter-shop-btn" onclick="window.location.href='gzd-shop.html'">进入店铺</div>
+            </div>
+            <div class="customer-service-btn" onclick="location.href='gzd-message.html'">
+                <span class="cs-icon">🎧</span>
+                <span class="cs-text">联系客服</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="detail-main-content">
+        <div class="detail-img-section">
+            <div class="main-img-wrapper">
+                <button class="img-nav-btn prev" onclick="changeDetailImg(-1)">❮</button>
+                <div id="mainDetailImg">🍽️</div>
+                <button class="img-nav-btn next" onclick="changeDetailImg(1)">❯</button>
+                <div id="favBtn" class="fav-star" onclick="toggleFavorite()">☆</div>
+                <div class="img-dots" id="imgDots"></div>
+            </div>
+            <div class="thumb-bar" id="thumbBar"></div>
+        </div>
+
+        <div class="detail-info-section">
+            <h1 class="detail-title" id="productName">环保降解餐具套装 (四件套)</h1>
+            <div class="green-badge" id="greenBadge"><i class="fas fa-leaf"></i> 绿色认证产品</div>
+            <div class="detail-price-row">
+                <span class="price-symbol">¥</span>
+                <span class="price-val" id="productPrice">89.90</span>
+                <span class="price-origin" id="productOrigin">¥129.00</span>
+            </div>
+
+            <div class="detail-spec-box">
+                <div class="spec-item">
+                    <label>规格</label>
+                    <div class="spec-tags" id="specList">
+                        <span class="tag active" data-spec="0">原木色</span>
+                        <span class="tag" data-spec="1">麦秆绿</span>
+                    </div>
+                </div>
+                <div class="spec-item">
+                    <label>数量</label>
+                    <div class="qty-selector">
+                        <button onclick="changeQty(-1)">-</button>
+                        <input type="number" id="buyQty" value="1" min="1">
+                        <button onclick="changeQty(1)">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="purchase-actions">
+                <button class="btn-add-cart" onclick="addToCart()">加入购物车</button>
+                <button class="btn-buy-now" onclick="buyNow()">立即购买</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="detail-desc-section">
+        <div class="desc-block">
+            <h4>产品参数</h4>
+            <p id="productParams">材质：100% 天然麦秆纤维<br>产地：中国<br>规格：包含餐盘、碗、杯、勺筷</p>
+        </div>
+        <div class="desc-block">
+            <h4>产品介绍</h4>
+            <p id="productDesc">这是一款纯天然、可降解的环保餐具套装。采用先进的物理压制工艺，不含任何化学添加剂。使用寿命长，废弃后在自然环境中可自行降解，不给地球留负担。</p>
+        </div>
+        <div class="desc-block">
+            <h4>🌿 环保贡献</h4>
+            <p id="productCarbon">购买本商品可获得双倍碳积分，助力碳中和</p>
+        </div>
+    </div>
+</div>
+
+<!-- 提示弹窗 -->
+<div id="toastModal" class="modal">
+    <div class="modal-content">
+        <i class="fas fa-check-circle" style="color: #27ae60;"></i>
+        <p id="toastMessage">已加入购物车</p>
+        <button class="btn-primary" onclick="closeModal()">继续购物</button>
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/js/all.min.js"></script>
+<script>
+    // ========== 商品数据库 ==========
+    const goodsDatabase = {
+        1: {
+            id: 1,
+            name: "环保降解餐具套装",
+            price: 89.9,
+            originPrice: 129,
+            images: ["🍽️", "🥣", "🥢", "🍴"],
+            desc: "这是一款纯天然、可降解的环保餐具套装。采用先进的物理压制工艺，不含任何化学添加剂。使用寿命长，废弃后在自然环境中可自行降解，不给地球留负担。",
+            params: "材质：100% 天然麦秆纤维<br>产地：中国<br>规格：包含餐盘、碗、杯、勺筷",
+            carbonSave: "使用本产品可减少塑料垃圾产生，每套约减少碳排放2.5kg，购买可获得8碳积分",
+            green: true,
+            specs: ["原木色", "麦秆绿", "竹纤维米"]
+        },
+        2: {
+            id: 2,
+            name: "不锈钢环保水杯",
+            price: 59,
+            originPrice: 99,
+            images: ["🥤", "🧃", "🥛", "🍺"],
+            desc: "304不锈钢材质，真空保温保冷，可重复使用，减少一次性纸杯浪费。",
+            params: "材质：304不锈钢<br>容量：500ml<br>保温效果：6小时",
+            carbonSave: "减少一次性纸杯使用，每年可减少碳排放约5kg，购买可获得5碳积分",
+            green: true,
+            specs: ["曜石黑", "樱花粉", "森林绿"]
+        },
+        3: {
+            id: 3,
+            name: "太阳能充电宝",
+            price: 129,
+            originPrice: 199,
+            images: ["🔋", "⚡", "🔌", "📱"],
+            desc: "20000mAh大容量，太阳能充电，户外必备，绿色能源。",
+            params: "容量：20000mAh<br>输入：太阳能/Type-C<br>输出：2A快充",
+            carbonSave: "清洁能源充电，每充满一次减少碳排放约0.5kg，购买可获得12碳积分",
+            green: true,
+            specs: ["黑色", "白色", "军绿色"]
+        }
+    };
+
+    // 获取URL参数
+    function getUrlParam(name) {
+        const urlParams = new URLSearchParams(window.location.search);
+        return urlParams.get(name);
+    }
+
+    let productId = parseInt(getUrlParam('id')) || 1;
+    let product = goodsDatabase[productId] || goodsDatabase[1];
+
+    // 图片相关
+    let currentImgIndex = 0;
+    let isFavorited = false;
+    let currentSpec = 0;
+    let currentQty = 1;
+
+    // 渲染页面
+    function renderProduct() {
+        // 基本信息
+        document.getElementById('productName').innerText = product.name;
+        document.getElementById('productPrice').innerText = product.price.toFixed(2);
+        document.getElementById('productOrigin').innerText = '¥' + product.originPrice.toFixed(2);
+        document.getElementById('productParams').innerHTML = product.params;
+        document.getElementById('productDesc').innerText = product.desc;
+        document.getElementById('productCarbon').innerHTML = `🌿 ${product.carbonSave}<br>🎁 购买可获得 ${Math.floor(product.price / 10)} 碳积分`;
+
+        // 渲染规格
+        if (product.specs && product.specs.length > 0) {
+            document.getElementById('specList').innerHTML = product.specs.map((spec, idx) => 
+                `<span class="tag ${idx === currentSpec ? 'active' : ''}" data-spec="${idx}" onclick="selectSpec(${idx})">${spec}</span>`
+            ).join('');
+        }
+
+        // 渲染图片
+        renderImages();
+    }
+
+    function renderImages() {
+        const images = product.images;
+        document.getElementById('mainDetailImg').innerText = images[currentImgIndex];
+
+        // 缩略图
+        document.getElementById('thumbBar').innerHTML = images.map((img, i) => 
+            `<div class="thumb-item ${i === currentImgIndex ? 'active' : ''}" onclick="jumpToImg(${i})">${img}</div>`
+        ).join('');
+
+        // 指示点
+        document.getElementById('imgDots').innerHTML = images.map((_, i) => 
+            `<span class="dot ${i === currentImgIndex ? 'active' : ''}"></span>`
+        ).join('');
+    }
+
+    function changeDetailImg(dir) {
+        currentImgIndex = (currentImgIndex + dir + product.images.length) % product.images.length;
+        renderImages();
+    }
+
+    function jumpToImg(index) {
+        currentImgIndex = index;
+        renderImages();
+    }
+
+    function toggleFavorite() {
+        isFavorited = !isFavorited;
+        let btn = document.getElementById('favBtn');
+        btn.classList.toggle('active', isFavorited);
+        btn.innerHTML = isFavorited ? '★' : '☆';
+    }
+
+    function selectSpec(index) {
+        currentSpec = index;
+        document.querySelectorAll('.spec-tags .tag').forEach((tag, i) => {
+            tag.classList.toggle('active', i === currentSpec);
+        });
+    }
+
+    function changeQty(delta) {
+        let newQty = currentQty + delta;
+        if (newQty < 1) newQty = 1;
+        if (newQty > 99) newQty = 99;
+        currentQty = newQty;
+        document.getElementById('buyQty').value = currentQty;
+    }
+
+    // 加入购物车
+    function addToCart() {
+        let cart = JSON.parse(localStorage.getItem('publicCart') || '[]');
+        let existing = cart.find(item => item.id === product.id);
+        if (existing) {
+            existing.count += currentQty;
+        } else {
+            cart.push({
+                id: product.id,
+                name: product.name,
+                price: product.price,
+                img: product.images[0],
+                count: currentQty
+            });
+        }
+        localStorage.setItem('publicCart', JSON.stringify(cart));
+        showToast(`已添加 ${product.name} 到购物车`);
+        
+        // 更新购物车徽章
+        let total = cart.reduce((sum, i) => sum + i.count, 0);
+        if (window.opener) {
+            // 如果有父窗口，尝试更新
+        }
+    }
+
+    function buyNow() {
+        addToCart();
+        showToast('已添加到购物车，正在跳转...', true);
+    }
+
+    function showToast(message, goToCart = false) {
+        document.getElementById('toastMessage').innerText = message;
+        document.getElementById('toastModal').style.display = 'flex';
+        if (goToCart) {
+            setTimeout(() => {
+                window.location.href = 'gzd-public.html?tab=cart';
+            }, 1500);
+        }
+    }
+
+    function closeModal() {
+        document.getElementById('toastModal').style.display = 'none';
+    }
+
+    function goBack() {
+        document.body.classList.add('page-exit');
+        setTimeout(function() {
+            window.location.href = 'gzd-public.html?tab=mall';
+        }, 300);
+    }
+
+    // 初始化
+    renderProduct();
+</script>
+<script>
+// 云函数 HTTP 触发地址（固定不变）
+const API_BASE = 'https://eco-project-d2grfzzu4ca135e6d-1423499375.ap-shanghai.app.tcloudbase.com';
+
+// 调用云函数
+async function callFunction(name, data) {
+    const response = await fetch(`${API_BASE}/${name}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data || {})
+    });
+    return response.json();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>账户设置 - EcoGov</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f4f7fc;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* 头部 */
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 24px;
+            background: white;
+            padding: 16px 20px;
+            border-radius: 20px;
+            border: 1px solid #e9edf2;
+        }
+
+        .back-btn {
+            background: none;
+            border: none;
+            font-size: 18px;
+            cursor: pointer;
+            color: #29a672;
+        }
+
+        .header h2 {
+            font-size: 18px;
+            color: #1e2a3e;
+        }
+
+        /* 卡片 */
+        .card {
+            background: white;
+            border-radius: 20px;
+            border: 1px solid #e9edf2;
+            margin-bottom: 16px;
+            overflow: hidden;
+        }
+
+        .card-title {
+            padding: 16px 20px;
+            font-weight: 600;
+            font-size: 16px;
+            color: #1e2a3e;
+            border-bottom: 1px solid #f0f2f5;
+            background: #fafbfc;
+        }
+
+        /* 设置项 */
+        .setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+            border-bottom: 1px solid #f0f2f5;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .setting-item:last-child {
+            border-bottom: none;
+        }
+
+        .setting-item:hover {
+            background: #f8fafc;
+        }
+
+        .setting-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .setting-left i {
+            width: 24px;
+            font-size: 18px;
+            color: #29a672;
+        }
+
+        .setting-info {
+            flex: 1;
+        }
+
+        .setting-label {
+            font-size: 15px;
+            color: #333;
+        }
+
+        .setting-desc {
+            font-size: 12px;
+            color: #888;
+            margin-top: 2px;
+        }
+
+        .setting-value {
+            font-size: 14px;
+            color: #666;
+            margin-right: 12px;
+        }
+
+        .setting-arrow {
+            color: #ccc;
+            font-size: 14px;
+        }
+
+        /* 开关 */
+        .toggle-switch {
+            width: 48px;
+            height: 24px;
+            background: #ccc;
+            border-radius: 30px;
+            cursor: pointer;
+            position: relative;
+            transition: 0.2s;
+        }
+
+        .toggle-switch.active {
+            background: #29a672;
+        }
+
+        .toggle-switch::after {
+            content: "";
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+            top: 2px;
+            left: 3px;
+            transition: 0.2s;
+        }
+
+        .toggle-switch.active::after {
+            left: 25px;
+        }
+
+        /* 按钮 */
+        .btn-primary {
+            background: #29a672;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            font-size: 15px;
+            margin-top: 20px;
+        }
+
+        /* 弹窗 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 24px;
+            width: 450px;
+            max-width: 90%;
+            padding: 24px;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #f0f2f5;
+        }
+
+        .modal-header h3 {
+            font-size: 18px;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #d0d7de;
+            border-radius: 12px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .form-input:focus {
+            border-color: #29a672;
+        }
+
+        .code-group {
+            display: flex;
+            gap: 12px;
+        }
+
+        .code-group input {
+            flex: 1;
+        }
+
+        .get-code-btn {
+            background: #f0fdf4;
+            border: 1px solid #29a672;
+            color: #29a672;
+            padding: 0 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        .get-code-btn.disabled {
+            background: #ccc;
+            border-color: #ccc;
+            color: #888;
+            cursor: not-allowed;
+        }
+
+        .modal-footer {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+
+        .btn-outline {
+            background: white;
+            border: 1px solid #d0d7de;
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <button class="back-btn" onclick="goBack()"><i class="fas fa-arrow-left"></i></button>
+        <h2>账户设置</h2>
+    </div>
+
+    <!-- 安全设置 -->
+    <div class="card">
+        <div class="card-title">🔐 安全设置</div>
+        <div class="setting-item" onclick="openChangePassword()">
+            <div class="setting-left">
+                <i class="fas fa-lock"></i>
+                <div class="setting-info">
+                    <div class="setting-label">修改密码</div>
+                    <div class="setting-desc">定期更换密码更安全</div>
+                </div>
+            </div>
+            <i class="fas fa-chevron-right setting-arrow"></i>
+        </div>
+        <div class="setting-item" onclick="openBindPhone()">
+            <div class="setting-left">
+                <i class="fas fa-mobile-alt"></i>
+                <div class="setting-info">
+                    <div class="setting-label">绑定手机</div>
+                    <div class="setting-desc">已绑定 138****1234</div>
+                </div>
+            </div>
+            <i class="fas fa-chevron-right setting-arrow"></i>
+        </div>
+        <div class="setting-item" onclick="openBindEmail()">
+            <div class="setting-left">
+                <i class="fas fa-envelope"></i>
+                <div class="setting-info">
+                    <div class="setting-label">绑定邮箱</div>
+                    <div class="setting-desc">已绑定 eco***@example.com</div>
+                </div>
+            </div>
+            <i class="fas fa-chevron-right setting-arrow"></i>
+        </div>
+    </div>
+
+    <!-- 通知设置 -->
+    <div class="card">
+        <div class="card-title">🔔 通知设置</div>
+        <div class="setting-item">
+            <div class="setting-left">
+                <i class="fas fa-bell"></i>
+                <div class="setting-info">
+                    <div class="setting-label">新订单通知</div>
+                    <div class="setting-desc">有新订单时推送提醒</div>
+                </div>
+            </div>
+            <div class="toggle-switch active" id="orderNotify" onclick="toggleNotify('orderNotify')"></div>
+        </div>
+        <div class="setting-item">
+            <div class="setting-left">
+                <i class="fas fa-truck"></i>
+                <div class="setting-info">
+                    <div class="setting-label">物流通知</div>
+                    <div class="setting-desc">包裹状态变更提醒</div>
+                </div>
+            </div>
+            <div class="toggle-switch active" id="logisticsNotify" onclick="toggleNotify('logisticsNotify')"></div>
+        </div>
+        <div class="setting-item">
+            <div class="setting-left">
+                <i class="fas fa-gift"></i>
+                <div class="setting-info">
+                    <div class="setting-label">活动促销通知</div>
+                    <div class="setting-desc">优惠活动、积分变动提醒</div>
+                </div>
+            </div>
+            <div class="toggle-switch active" id="promotionNotify" onclick="toggleNotify('promotionNotify')"></div>
+        </div>
+        <div class="setting-item">
+            <div class="setting-left">
+                <i class="fas fa-newspaper"></i>
+                <div class="setting-info">
+                    <div class="setting-label">系统公告</div>
+                    <div class="setting-desc">平台重要通知</div>
+                </div>
+            </div>
+            <div class="toggle-switch active" id="systemNotify" onclick="toggleNotify('systemNotify')"></div>
+        </div>
+    </div>
+
+    <!-- 隐私设置 -->
+    <div class="card">
+        <div class="card-title">🔒 隐私设置</div>
+        <div class="setting-item">
+            <div class="setting-left">
+                <i class="fas fa-eye-slash"></i>
+                <div class="setting-info">
+                    <div class="setting-label">允许查看个人信息</div>
+                    <div class="setting-desc">其他人可查看您的公开信息</div>
+                </div>
+            </div>
+            <div class="toggle-switch active" id="privacyView" onclick="toggleNotify('privacyView')"></div>
+        </div>
+        <div class="setting-item">
+            <div class="setting-left">
+                <i class="fas fa-chart-line"></i>
+                <div class="setting-info">
+                    <div class="setting-label">个性化推荐</div>
+                    <div class="setting-desc">根据浏览记录推荐商品</div>
+                </div>
+            </div>
+            <div class="toggle-switch active" id="personalRecommend" onclick="toggleNotify('personalRecommend')"></div>
+        </div>
+        <div class="setting-item" onclick="clearCache()">
+            <div class="setting-left">
+                <i class="fas fa-database"></i>
+                <div class="setting-info">
+                    <div class="setting-label">清除缓存</div>
+                    <div class="setting-desc">当前缓存 128MB</div>
+                </div>
+            </div>
+            <i class="fas fa-chevron-right setting-arrow"></i>
+        </div>
+    </div>
+
+    <!-- 其他 -->
+    <div class="card">
+        <div class="card-title">📱 其他</div>
+        <div class="setting-item" onclick="openAbout()">
+            <div class="setting-left">
+                <i class="fas fa-info-circle"></i>
+                <div class="setting-info">
+                    <div class="setting-label">关于我们</div>
+                    <div class="setting-desc">版本 v2.0.0</div>
+                </div>
+            </div>
+            <i class="fas fa-chevron-right setting-arrow"></i>
+        </div>
+        <div class="setting-item" onclick="openUserAgreement()">
+            <div class="setting-left">
+                <i class="fas fa-file-contract"></i>
+                <div class="setting-info">
+                    <div class="setting-label">用户协议</div>
+                    <div class="setting-desc">隐私政策及服务条款</div>
+                </div>
+            </div>
+            <i class="fas fa-chevron-right setting-arrow"></i>
+        </div>
+    </div>
+
+    <button class="btn-primary" onclick="logout()">退出登录</button>
+</div>
+
+<!-- 修改密码弹窗 -->
+<div id="changePwdModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>修改密码</h3>
+            <button class="modal-close" onclick="closeModal('changePwdModal')">&times;</button>
+        </div>
+        <div class="form-group">
+            <label class="form-label">当前密码</label>
+            <input type="password" id="oldPwd" class="form-input" placeholder="请输入当前密码">
+        </div>
+        <div class="form-group">
+            <label class="form-label">新密码</label>
+            <input type="password" id="newPwd" class="form-input" placeholder="请输入新密码">
+        </div>
+        <div class="form-group">
+            <label class="form-label">确认新密码</label>
+            <input type="password" id="confirmPwd" class="form-input" placeholder="请再次输入新密码">
+        </div>
+        <div class="modal-footer">
+            <button class="btn-outline" onclick="closeModal('changePwdModal')">取消</button>
+            <button class="btn-primary" onclick="changePassword()">确认修改</button>
+        </div>
+    </div>
+</div>
+
+<!-- 绑定手机弹窗 -->
+<div id="bindPhoneModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>绑定手机</h3>
+            <button class="modal-close" onclick="closeModal('bindPhoneModal')">&times;</button>
+        </div>
+        <div class="form-group">
+            <label class="form-label">手机号</label>
+            <div class="code-group">
+                <input type="tel" id="newPhone" class="form-input" placeholder="请输入手机号">
+                <button class="get-code-btn" id="getPhoneCodeBtn" onclick="sendPhoneCode()">获取验证码</button>
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="form-label">验证码</label>
+            <input type="text" id="phoneCode" class="form-input" placeholder="请输入验证码">
+        </div>
+        <div class="modal-footer">
+            <button class="btn-outline" onclick="closeModal('bindPhoneModal')">取消</button>
+            <button class="btn-primary" onclick="bindPhone()">确认绑定</button>
+        </div>
+    </div>
+</div>
+
+<!-- 绑定邮箱弹窗 -->
+<div id="bindEmailModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>绑定邮箱</h3>
+            <button class="modal-close" onclick="closeModal('bindEmailModal')">&times;</button>
+        </div>
+        <div class="form-group">
+            <label class="form-label">邮箱地址</label>
+            <div class="code-group">
+                <input type="email" id="newEmail" class="form-input" placeholder="请输入邮箱地址">
+                <button class="get-code-btn" id="getEmailCodeBtn" onclick="sendEmailCode()">获取验证码</button>
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="form-label">验证码</label>
+            <input type="text" id="emailCode" class="form-input" placeholder="请输入验证码">
+        </div>
+        <div class="modal-footer">
+            <button class="btn-outline" onclick="closeModal('bindEmailModal')">取消</button>
+            <button class="btn-primary" onclick="bindEmail()">确认绑定</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 返回上一页
+    function goBack() {
+        if (document.referrer) {
+            history.back();
+        } else {
+            window.location.href = 'gzd-public.html?tab=profile';
+        }
+    }
+
+    // 开关切换
+    function toggleNotify(id) {
+        let el = document.getElementById(id);
+        el.classList.toggle('active');
+        let isActive = el.classList.contains('active');
+        console.log(`${id}: ${isActive ? '已开启' : '已关闭'}`);
+    }
+
+    // 修改密码
+    function openChangePassword() {
+        document.getElementById('changePwdModal').style.display = 'flex';
+    }
+
+    function changePassword() {
+        let oldPwd = document.getElementById('oldPwd').value;
+        let newPwd = document.getElementById('newPwd').value;
+        let confirmPwd = document.getElementById('confirmPwd').value;
+        
+        if (!oldPwd) { alert('请输入当前密码'); return; }
+        if (!newPwd) { alert('请输入新密码'); return; }
+        if (newPwd.length < 6) { alert('新密码长度至少6位'); return; }
+        if (newPwd !== confirmPwd) { alert('两次输入的新密码不一致'); return; }
+        
+        alert('✅ 密码修改成功！');
+        closeModal('changePwdModal');
+        document.getElementById('oldPwd').value = '';
+        document.getElementById('newPwd').value = '';
+        document.getElementById('confirmPwd').value = '';
+    }
+
+    // 绑定手机
+    let phoneCountdown = 0;
+    let phoneTimer = null;
+
+    function sendPhoneCode() {
+        let phone = document.getElementById('newPhone').value;
+        if (!phone || phone.length !== 11) { alert('请输入正确的手机号'); return; }
+        if (phoneCountdown > 0) return;
+        
+        alert(`验证码已发送至 ${phone}`);
+        phoneCountdown = 60;
+        let btn = document.getElementById('getPhoneCodeBtn');
+        btn.classList.add('disabled');
+        btn.innerText = `${phoneCountdown}秒后重试`;
+        
+        phoneTimer = setInterval(() => {
+            phoneCountdown--;
+            if (phoneCountdown <= 0) {
+                clearInterval(phoneTimer);
+                btn.classList.remove('disabled');
+                btn.innerText = '获取验证码';
+            } else {
+                btn.innerText = `${phoneCountdown}秒后重试`;
+            }
+        }, 1000);
+    }
+
+    function bindPhone() {
+        let phone = document.getElementById('newPhone').value;
+        let code = document.getElementById('phoneCode').value;
+        if (!phone) { alert('请输入手机号'); return; }
+        if (!code) { alert('请输入验证码'); return; }
+        alert(`✅ 手机号 ${phone} 绑定成功`);
+        closeModal('bindPhoneModal');
+        document.getElementById('newPhone').value = '';
+        document.getElementById('phoneCode').value = '';
+    }
+
+    // 绑定邮箱
+    let emailCountdown = 0;
+    let emailTimer = null;
+
+    function sendEmailCode() {
+        let email = document.getElementById('newEmail').value;
+        if (!email || !email.includes('@')) { alert('请输入正确的邮箱地址'); return; }
+        if (emailCountdown > 0) return;
+        
+        alert(`验证码已发送至 ${email}`);
+        emailCountdown = 60;
+        let btn = document.getElementById('getEmailCodeBtn');
+        btn.classList.add('disabled');
+        btn.innerText = `${emailCountdown}秒后重试`;
+        
+        emailTimer = setInterval(() => {
+            emailCountdown--;
+            if (emailCountdown <= 0) {
+                clearInterval(emailTimer);
+                btn.classList.remove('disabled');
+                btn.innerText = '获取验证码';
+            } else {
+                btn.innerText = `${emailCountdown}秒后重试`;
+            }
+        }, 1000);
+    }
+
+    function bindEmail() {
+        let email = document.getElementById('newEmail').value;
+        let code = document.getElementById('emailCode').value;
+        if (!email) { alert('请输入邮箱地址'); return; }
+        if (!code) { alert('请输入验证码'); return; }
+        alert(`✅ 邮箱 ${email} 绑定成功`);
+        closeModal('bindEmailModal');
+        document.getElementById('newEmail').value = '';
+        document.getElementById('emailCode').value = '';
+    }
+
+    function openBindPhone() { document.getElementById('bindPhoneModal').style.display = 'flex'; }
+    function openBindEmail() { document.getElementById('bindEmailModal').style.display = 'flex'; }
+    function openAbout() { alert('EcoGov 绿色生态监管平台\n版本 v2.0.0\n© 2026 EcoGov'); }
+    function openUserAgreement() { alert('用户协议及隐私政策\n\n请阅读并遵守平台规则'); }
+    
+    function clearCache() {
+        if (confirm('确定要清除缓存吗？清除后需要重新登录。')) {
+            localStorage.clear();
+            alert('缓存已清除');
+            window.location.reload();
+        }
+    }
+
+    function logout() {
+        if (confirm('确定要退出登录吗？')) {
+            localStorage.clear();
+            alert('已退出登录');
+            window.location.href = 'gzd-login.html';
+        }
+    }
+
+    function closeModal(modalId) {
+        document.getElementById(modalId).style.display = 'none';
+    }
+
+    // 点击模态框外部关闭
+    window.onclick = function(event) {
+        if (event.target.classList.contains('modal')) {
+            event.target.style.display = 'none';
+        }
+    }
+</script>
+<script>
+// 云函数 HTTP 触发地址（固定不变）
+const API_BASE = 'https://eco-project-d2grfzzu4ca135e6d-1423499375.ap-shanghai.app.tcloudbase.com';
+
+// 调用云函数
+async function callFunction(name, data) {
+    const response = await fetch(`${API_BASE}/${name}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data || {})
+    });
+    return response.json();
+}
+</script>
+</body>
+</html>
